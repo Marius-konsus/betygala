@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/ikona.png">
+<link rel="apple-touch-icon" href="assets/ikona.png">
+<title>Betygalos investicijų apskaita</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column ledger — summary on top, obligations, payments ledger, transfers, project figures */
+:root{
+  --bg:#f5f6f3; --surface:#ffffff; --sunk:#eceee9; --line:#d9ddd5;
+  --fg:#1c2420; --muted:#5d6862; --accent:#2f5d50; --accent-soft:#dce9e3;
+  --jonas:#b5741c; --jonas-soft:#f6e7d1; --kons:#2f6aa6; --kons-soft:#dbe7f4;
+  --good:#2e7d4f; --warn:#a8641a; --bad:#b23b3b; --bad-soft:#f6dede;
+  --f-display:"Manrope",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1c2320; --sunk:#232b28; --line:#33403b;
+  --fg:#e6ece8; --muted:#9aa8a1; --accent:#7fc0a9; --accent-soft:#24392f;
+  --jonas:#e0a556; --jonas-soft:#3a2e1c; --kons:#7fb0e6; --kons-soft:#1f3048;
+  --good:#6cc595; --warn:#e0a556; --bad:#ef8a8a; --bad-soft:#3d2424; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1c2320; --sunk:#232b28; --line:#33403b;
+  --fg:#e6ece8; --muted:#9aa8a1; --accent:#7fc0a9; --accent-soft:#24392f;
+  --jonas:#e0a556; --jonas-soft:#3a2e1c; --kons:#7fb0e6; --kons-soft:#1f3048;
+  --good:#6cc595; --warn:#e0a556; --bad:#ef8a8a; --bad-soft:#3d2424; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:.95rem;font-weight:700}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.status{font-size:.8rem;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.who{display:flex;flex-direction:column;gap:6px;min-width:0}
+.who .name{display:flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.j{background:var(--jonas)} .dot.k{background:var(--kons)}
+.big{font-family:var(--f-num);font-size:1.45rem;font-weight:500;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
+.kv span:first-child{color:var(--muted)}
+.split{position:relative;height:18px;border-radius:5px;overflow:hidden;display:flex;background:var(--sunk)}
+.split .j{background:var(--jonas)} .split .k{background:var(--kons)}
+.split .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--fg);opacity:.75}
+.split-legend{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.balance{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.balance .verdict{font-family:var(--f-display);font-size:1.2rem;font-weight:700}
+.balance .verdict .num{font-size:1.25rem}
+.look{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.look div{background:var(--surface);border-radius:8px;padding:10px 12px;border:1px solid var(--line)}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--sunk);position:sticky;top:0}
+td.r,th.r{text-align:right}
+tr:last-child td{border-bottom:none}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--sunk)}
+tfoot td{font-weight:600;background:var(--sunk)}
+.note{font-size:.8rem;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.paid{background:var(--accent-soft);color:var(--good)}
+.pill.plan{background:var(--sunk);color:var(--muted)}
+.pill.late{background:var(--bad-soft);color:var(--bad)}
+.pill.j{background:var(--jonas-soft);color:var(--jonas)}
+.pill.k{background:var(--kons-soft);color:var(--kons)}
+.pill.b{background:var(--sunk);color:var(--fg)}
+.pill.n{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;font-weight:500}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+button.danger{color:var(--bad);border-color:var(--bad)}
+button.chip{padding:4px 11px;border-radius:999px;font-size:.82rem}
+button.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,12,.5);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 12px 24px;overflow-y:auto;z-index:20}
+.modal{background:var(--surface);color:var(--fg);border-radius:12px;width:100%;max-width:520px;padding:20px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:500}
+input,select,textarea{font:inherit;font-size:.92rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+textarea{min-height:64px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.actions .spacer{flex:1}
+.err{color:var(--bad);font-size:.85rem}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.88rem}
+.sumrow b{font-family:var(--f-num);font-weight:500}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:10px 16px;font-family:var(--f-display);font-weight:700;font-size:1rem;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.view{display:flex;flex-direction:column;gap:28px}
+.view[hidden]{display:none}
+.rmdet{border-top:1px solid var(--accent);padding-top:10px}
+.rmdet summary{cursor:pointer;font-weight:600;font-size:.95rem}
+.rmdet summary .num{margin-left:4px}
+.rmdet[open] summary{margin-bottom:10px}
+.rmdet .tablebox{margin-bottom:6px}
+.salecard{display:flex;flex-direction:column;gap:8px;grid-column:1/-1}
+.sale-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.7fr);gap:14px 28px;align-items:start}
+.sale-left{display:flex;flex-direction:column;gap:8px}
+@media (max-width:720px){.sale-grid{grid-template-columns:1fr}}
+.schart svg{width:100%;height:auto;display:block;overflow:visible}
+.schart text{font-family:var(--f-num);font-size:11px;fill:var(--muted)}
+.schart .lbl{fill:var(--fg);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.schart-t{font-size:.82rem;font-weight:600;margin-bottom:4px}
+.schart-n{font-size:.75rem;color:var(--muted);margin-top:2px}
+.sale-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 12px}
+.land .salecard .big{font-size:1.3rem;white-space:nowrap}
+.sale-lbl{font-size:.75rem;color:var(--muted)}
+.sale-price{text-align:left}.sale-price .num{font-family:var(--f-num);font-weight:500}
+.sbar-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.82rem}.sbar-l .num{white-space:nowrap}
+.sbar-t{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;margin-top:3px}
+.sbar-f{height:100%;border-radius:4px}.sbar-f.good{background:var(--good)}.sbar-f.cost{background:var(--muted)}
+.scen{display:flex;flex-direction:column;gap:4px}
+.scen-c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.82rem}.scen-c .num{white-space:nowrap}
+.scen-c.on{border-color:var(--accent);background:var(--accent-soft)}
+.scen-p{font-weight:600}
+.salet{border-top-color:var(--line)}
+tr.cashsub td{font-size:.84rem;background:var(--sunk)}tr.cashsub td:first-child{padding-left:26px}
+.debtcard{display:flex;flex-direction:column;gap:8px}
+.dbar{height:6px;margin:2px 0 4px}
+.dbt{border-top:1px solid var(--line);padding-top:7px}
+.dbt-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.dbt-v{font-family:var(--f-num);white-space:nowrap}
+.dbt-s{font-size:.76rem;color:var(--muted);margin-top:2px}
+.endbtn{align-self:flex-start;font-weight:600;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 14px}
+.endbox{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.endbox[hidden]{display:none}
+.endsc{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;background:var(--surface)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.endgrid{display:grid;grid-template-columns:1fr;gap:12px}.endgrid>div:first-child{max-width:560px}
+.ret td .name{white-space:nowrap}
+.endtot{border-top:1px solid var(--fg);padding-top:4px;font-weight:700}
+.ret tr.sub td{font-size:.82rem;color:var(--muted)}
+.salet .kv{max-width:560px}
+.ret{min-width:520px}.ret .num{text-align:right}.ret th,.ret td{padding:4px 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.land .who .big{font-size:1.3rem}
+.land .panel .big{font-family:var(--f-num);font-size:1.45rem}
+.land{gap:14px}
+.dettg{border:none;background:none;padding:2px 0;font-size:.78rem;color:var(--muted);cursor:pointer}
+.dettg:hover{color:var(--fg)}
+.parts-list{display:flex;flex-direction:column;gap:1px;margin-top:3px;align-items:flex-end}
+.parts{font-size:.78rem;color:var(--muted);font-family:var(--f-num);white-space:nowrap}
+table.plan input{padding:5px 8px;font-size:.88rem}
+table.plan input.amt{text-align:right;font-family:var(--f-num);width:9.5em}
+table.plan input.dt{width:10em}
+table.plan input.saved{border-color:var(--good)}
+.linkbtn{border:none;background:none;padding:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer;text-decoration:underline dotted var(--muted);text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){button{transition:border-color .15s}}
+/* ===== Modern theme (overrides) ===== */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --sunk:#f1f4f6; --line:#e3e8ec;
+  --fg:#0f1d1a; --muted:#61707a; --accent:#0f766e; --accent-soft:#e2f4f1;
+  --jonas:#d97706; --jonas-soft:#fdf0dc; --kons:#2563eb; --kons-soft:#e3ecfd;
+  --good:#15803d; --warn:#b45309; --bad:#dc2626; --bad-soft:#fde7e7;
+  --hero1:#0b3b35; --hero2:#0f766e; --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05);
+  --f-num:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1214; --surface:#151c1f; --sunk:#1b2427; --line:#273236;
+  --fg:#e8eef0; --muted:#93a3aa; --accent:#2dd4bf; --accent-soft:#12312d;
+  --jonas:#fbbf24; --jonas-soft:#3a2c12; --kons:#60a5fa; --kons-soft:#172a46;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171; --bad-soft:#3b1d1d;
+  --hero1:#0a2a26; --hero2:#0f5e57; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{
+  --bg:#0d1214; --surface:#151c1f; --sunk:#1b2427; --line:#273236;
+  --fg:#e8eef0; --muted:#93a3aa; --accent:#2dd4bf; --accent-soft:#12312d;
+  --jonas:#fbbf24; --jonas-soft:#3a2c12; --kons:#60a5fa; --kons-soft:#172a46;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171; --bad-soft:#3b1d1d;
+  --hero1:#0a2a26; --hero2:#0f5e57; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}
+body{font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+.num,.big,.parts,.sumrow b{font-feature-settings:"tnum" 1}
+.wrap{max-width:1160px;gap:26px}
+header{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+header .eyebrow{color:rgba(255,255,255,.72)}
+header h1{font-size:2rem;color:#fff}
+header p{color:rgba(255,255,255,.8)}
+header .status{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.panel{border-radius:16px;border-color:var(--line);box-shadow:var(--shadow);padding:20px}
+.eyebrow{font-size:.7rem;letter-spacing:.09em;font-weight:700}
+.big{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em}
+.land .panel .big,.land .who .big{font-family:var(--f-display);font-size:1.6rem}
+.land .salecard .big{font-size:1.9rem}
+.land .grid>.panel{position:relative;overflow:hidden}
+.land .grid>.panel::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--accent);opacity:.85}
+.land .grid>.debtcard::before{background:linear-gradient(90deg,var(--jonas),var(--kons))}
+.land .grid>.salecard::before{background:linear-gradient(90deg,var(--accent),var(--good))}
+h2{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+.tabs{border-bottom:none;background:var(--sunk);padding:5px;border-radius:14px;align-self:flex-start;gap:4px;border:1px solid var(--line)}
+.tabs button{border:none;border-radius:10px;padding:9px 22px;font-size:.95rem}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.tablebox{border-radius:14px;box-shadow:var(--shadow)}
+th{background:var(--surface);font-size:.68rem;letter-spacing:.07em;border-bottom:1px solid var(--line)}
+th,td{padding:11px 14px}
+tbody tr:hover{background:var(--sunk)}
+tfoot td{background:var(--sunk)}
+.balance{border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:linear-gradient(135deg,var(--accent-soft),var(--surface));box-shadow:var(--shadow)}
+.look div{border-radius:12px}
+button{border-radius:10px}
+button.primary{box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent)}
+.split{height:14px;border-radius:999px}
+.sbar-t{height:10px;border-radius:999px}.sbar-f{border-radius:999px}
+.scen-c{border-radius:10px;padding:7px 10px}
+.endbtn{border-radius:12px;background:var(--accent);color:#fff;border-color:var(--accent);padding:10px 16px}
+:root:not([data-theme="light"]) .endbtn{color:var(--bg)}
+@media (prefers-color-scheme:light){.endbtn{color:#fff}}
+.chip{border-radius:999px}
+.pill{padding:3px 9px}
+input,select,textarea{border-radius:10px;background:var(--surface)}
+.modal{border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){.panel,.tablebox{transition:box-shadow .2s,transform .2s}.land .grid>.panel:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 12px 28px rgba(16,24,40,.08)}}
+@media (max-width:560px){header{padding:20px}header h1{font-size:1.6rem}.tabs{align-self:stretch}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Betygalos projektas</div>
+      <h1>Investicijų apskaita</h1>
+      <p>Akcininkai: Jonas Staikūnas (50 %) ir UAB „Konsauditas“ (50 %). „Konsaudito“ akcijos: Rolandas Mištautas 70 %, Marius Vaškas 30 %.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="status" id="status">Kraunami duomenys…</div><a href="rinka.html" style="color:#fff;font-size:.82rem">Rinkos analizė →</a></div>
+  </header>
+
+  <section aria-labelledby="h-land" class="land">
+    <h2 id="h-land" class="sr">Žemė</h2>
+    <div class="grid" id="land"></div>
+    <div class="panel" id="cash"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Rodinys">
+    <button role="tab" id="tab-faktas" data-v="faktas">Faktas</button>
+    <button role="tab" id="tab-planas" data-v="planas">Planas</button>
+  </nav>
+
+  <div class="view" id="v-faktas">
+  <section aria-labelledby="h-sum">
+    <h2 id="h-sum">Kas kiek įnešė</h2>
+    <div class="grid" id="contrib"></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+      <div class="split" id="splitbar" aria-hidden="true"></div>
+      <div class="split-legend"><span id="sl-j"></span><span>50 % riba</span><span id="sl-k"></span></div>
+    </div>
+    <div class="balance" id="balance"></div>
+  </section>
+
+  <section aria-labelledby="h-pay">
+    <div class="sec-head">
+      <h2 id="h-pay">Faktiniai mokėjimai</h2>
+      <div class="chips" id="filters"></div>
+      <button class="chip" id="det-all" type="button" aria-pressed="false">Išskleisti visas detales</button>
+      <button class="primary" id="add-item" hidden>+ Naujas mokėjimas</button>
+    </div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Data</th><th>Mokėjimas</th><th>Kategorija</th><th>Kas mokėjo</th><th>Kam / kur sumokėta</th><th class="r">Suma</th></tr></thead>
+      <tbody id="pay-body"></tbody>
+      <tfoot id="pay-foot"></tfoot>
+    </table></div>
+    <div class="note" id="pay-hint"></div>
+  </section>
+
+  <section aria-labelledby="h-rm">
+    <div class="sec-head">
+      <h2 id="h-rm">Rolando ir Mariaus tarpusavio balansas</h2>
+      <button id="add-rm" hidden>+ Naujas įrašas</button>
+    </div>
+    <div class="balance" id="rm-balance"></div>
+    <div class="tablebox" id="rm-table"><table>
+      <thead><tr><th>Data</th><th>Kas už ką sumokėjo</th><th>Už ką</th><th class="r">Visa suma</th><th class="r">Dengta dalis</th></tr></thead>
+      <tbody id="rm-body"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-loan">
+    <div class="sec-head">
+      <h2 id="h-loan">Paskolos bendrovei ir palūkanos</h2>
+      <button id="add-loan" hidden>+ Nauja paskola</button>
+    </div>
+    <div class="sumrow" id="loan-sum"></div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Sutartis</th><th>Paskolos davėjas</th><th>Paskirtis</th><th class="r">Suma</th><th class="r">Palūkanos</th><th class="r">Priskaičiuota iki šiandien</th><th class="r">Sumokėta palūkanų</th><th class="r">Iki termino</th></tr></thead>
+      <tbody id="loan-body"></tbody>
+    </table></div>
+    <div class="note">Palūkanos skaičiuojamos kaip sutartyse: metinė norma, faktinis dienų skaičius, metai = 365 d., nuo sutarties dienos. Palūkanos mokamos kas mėnesį, todėl laikoma, kad sumokėta iki einamojo mėnesio pradžios. Grąžinta paskolos dalis mažina akcininko įnašą viršuje.</div>
+  </section>
+
+  <section aria-labelledby="h-rent">
+    <div class="sec-head">
+      <h2 id="h-rent">Toromegos nuomos įmokos (apyvartinės lėšos)</h2>
+      <button id="add-rent" hidden>+ Mėnesio įmoka</button>
+    </div>
+    <div class="sumrow" id="rent-sum"></div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Mėnuo</th><th>Būsena</th><th>Pastaba</th><th class="r">Be PVM</th><th class="r">PVM</th><th class="r">Su PVM</th></tr></thead>
+      <tbody id="rent-body"></tbody>
+    </table></div>
+    <div class="note">Pačios nuomos įmokos nėra įnašas. Konsaudito išlaidomis laikomi mokėjimai, kuriuos bendrovė atliko iš šių lėšų (mokėjimuose pažymėti šaltiniu „Toromegos nuoma“).</div>
+  </section>
+
+  <section aria-labelledby="h-tr">
+    <div class="sec-head">
+      <h2 id="h-tr">Akcininkų tarpusavio atsiskaitymai</h2>
+      <button id="add-tr" hidden>+ Naujas atsiskaitymas</button>
+    </div>
+    <p class="muted" style="margin:0;max-width:70ch">Čia įrašykite pinigus, kuriuos vienas akcininkas pervedė kitam, kad išlygintų įnašus. Jie mažina tarpusavio skolą viršuje.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Data</th><th>Kas pervedė</th><th>Kam</th><th>Kaip / kur</th><th>Pastaba</th><th class="r">Suma</th></tr></thead>
+      <tbody id="tr-body"></tbody>
+    </table></div>
+  </section>
+  </div>
+
+  <div class="view" id="v-planas" hidden>
+  <section aria-labelledby="h-psum">
+    <h2 id="h-psum">Kas bus įvykdžius planą</h2>
+    <div class="grid" id="plan-sum"></div>
+    <div class="balance" id="plan-balance"></div>
+  </section>
+
+  <section aria-labelledby="h-obl">
+    <div class="sec-head">
+      <h2 id="h-obl">Privalomi mokėjimai</h2>
+      <button class="primary" id="add-plan" hidden>+ Privalomas mokėjimas</button>
+    </div>
+    <p class="muted" style="margin:0;max-width:70ch">Tai, ką tikrai reikės sumokėti: NŽT įmokos, palūkanos, paskolų grąžinimas, akcijų kaina, pasirašytos sutartys.</p>
+    <div class="sumrow" id="obl-sum"></div>
+    <div class="tablebox"><table class="plan">
+      <thead><tr><th>Terminas</th><th>Mokėjimas</th><th>Moka</th><th class="r">Suma, EUR</th><th class="r">Jonas</th><th class="r">Konsauditas</th><th class="r">iš jų R. M. / M. V.</th></tr></thead>
+      <tbody id="obl-body"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-nzt">
+    <h2 id="h-nzt">NŽT įmokos: skola ir palūkanos</h2>
+    <div class="tablebox"><table>
+      <thead><tr><th>Terminas</th><th>Įmoka</th><th>Moka</th><th class="r">Skola</th><th class="r">Palūkanos</th><th class="r">Iš viso</th></tr></thead>
+      <tbody id="nzt-body"></tbody>
+      <tfoot id="nzt-foot"></tfoot>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-opt">
+    <div class="sec-head">
+      <h2 id="h-opt">Projekto plėtra (neprivalomi)</h2>
+      <button id="add-opt" hidden>+ Plėtros mokėjimas</button>
+    </div>
+    <p class="muted" style="margin:0;max-width:70ch">Planuojamos, bet neprivalomos išlaidos: sklypų supirkimas, prijungimai, leidimai.</p>
+    <div class="sumrow" id="opt-sum"></div>
+    <div class="tablebox"><table class="plan">
+      <thead><tr><th>Terminas</th><th>Mokėjimas</th><th>Moka</th><th class="r">Suma, EUR</th><th class="r">Jonas</th><th class="r">Konsauditas</th><th class="r">iš jų R. M. / M. V.</th></tr></thead>
+      <tbody id="opt-body"></tbody>
+    </table></div>
+    <div class="note" id="obl-hint"></div>
+  </section>
+
+  <section aria-labelledby="h-rmp">
+    <div class="sec-head">
+      <h2 id="h-rmp">Rolando ir Mariaus planuojami dengimai</h2>
+      <button id="add-rmp" hidden>+ Naujas įrašas</button>
+    </div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Terminas</th><th>Kas už ką dengs</th><th>Už ką</th><th class="r">Visa suma</th><th class="r">Dengiama dalis</th></tr></thead>
+      <tbody id="rmp-body"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-proj">
+    <div class="sec-head">
+      <h2 id="h-proj">Projekto rodikliai (faktas + planas)</h2>
+      <button id="edit-set" hidden>Keisti prielaidas ir sklypus</button>
+    </div>
+    <div class="grid" id="proj"></div>
+  </section>
+  </div>
+
+</div>
+
+<div id="modal-root"></div>
+
+<script src="local-db.js"></script>
+<script>
+(function(){
+const NAMES={jonas:"Jonas Staikūnas",konsauditas:"UAB „Konsauditas“",bendrove:"Bendrovė (apyvartinės lėšos)","":"Nenurodyta"};
+const SHORT={jonas:"Jonas",konsauditas:"Konsauditas",bendrove:"Bendrovė","":"Nenurodyta"};
+const PCLS={jonas:"j",konsauditas:"k",bendrove:"b","":"n"};
+const CATS=["Akcijų įsigijimas","Žemė (NŽT)","Nekilnojamojo turto įsigijimas","Projektavimas ir prijungimai","Kita"];
+const DEF_SET={arai:51,aroKaina:25000,rolandas:70,marius:30};
+const LESOS={"":"Tiesiogiai",paskola:"Akcininko paskola bendrovei",toromega:"Apyvartinės lėšos (Toromegos nuoma)"};
+const daysBetween=(a,b)=>Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5));
+const monthStart=()=>new Date().toISOString().slice(0,8)+"01";
+function loanPaid(l){
+  if(!l.kasMen)return +l.palukanosSumoketa||0;
+  const out=(+l.suma||0)-(+l.grazinta||0);
+  return out*(+l.palukanos||0)/100*daysBetween(l.data,monthStart())/365;
+}
+const fmt=new Intl.NumberFormat("lt-LT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=new Intl.NumberFormat("lt-LT",{maximumFractionDigits:1});
+const eur=v=>fmt.format(Math.round((+v||0)*100)/100);
+const today=new Date().toISOString().slice(0,10);
+const fmtDate=d=>d?d.replace(/-/g,"-"):"—";
+const $=id=>document.getElementById(id);
+
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="text")e.textContent=v;else e.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const numCell=(v,cls)=>h("td",{class:"r"},h("span",{class:"num"+(cls?" "+cls:""),text:eur(v)}));
+
+let db=null,canWrite=false;
+let items=[],transfers=[],loans=[],rents=[],rm=[],settings={...DEF_SET};
+let filter="visi";
+let showAllDet=false;const openDet=new Set();
+let loaded={items:false,tr:false,loans:false,rents:false,rm:false};
+
+function setStatus(t){$("status").textContent=t}
+
+/* ---------- calculations ---------- */
+function calc(){
+  const paid=items.filter(i=>i.busena==="sumoketa"||i.busena==="isipareigota");
+  const planned=items.filter(i=>i.busena!=="sumoketa"&&i.busena!=="isipareigota");
+  const commitJ=items.filter(i=>i.busena==="isipareigota"&&i.moketojas==="jonas").reduce((a,i)=>a+(+i.suma||0),0);
+  const commitK=items.filter(i=>i.busena==="isipareigota"&&i.moketojas==="konsauditas").reduce((a,i)=>a+(+i.suma||0),0);
+  const sum=(arr,f)=>arr.reduce((a,i)=>a+(f?(f(i)?+i.suma||0:0):(+i.suma||0)),0);
+  const repaid=who=>loans.reduce((a,l)=>a+(l.davejas===who?+l.grazinta||0:0),0);
+  const RJ=repaid("jonas"),RK=repaid("konsauditas");
+  const GJ=sum(paid,i=>i.grazinimas==="jonas"),GK=sum(paid,i=>i.grazinimas==="konsauditas");
+  const J=sum(paid,i=>i.moketojas==="jonas")-RJ-GJ;
+  const K=sum(paid,i=>i.moketojas==="konsauditas")-RK-GK;
+  const B=sum(paid,i=>i.moketojas==="bendrove");
+  const U=sum(paid,i=>!i.moketojas);
+  const tKJ=transfers.reduce((a,t)=>a+(t.nuo==="konsauditas"?+t.suma||0:0),0);
+  const tJK=transfers.reduce((a,t)=>a+(t.nuo==="jonas"?+t.suma||0:0),0);
+  // net: positive = Konsauditas owes Jonas
+  const net=(J-K)/2 - tKJ + tJK;
+  const eff=i=>{const s=+i.suma||0;let e=0;if(i.moketojas==="jonas")e+=s/2;else if(i.moketojas==="konsauditas")e-=s/2;
+    if(i.grazinimas==="jonas")e-=s/2;else if(i.grazinimas==="konsauditas")e+=s/2;return e};
+  const req=planned.filter(i=>i.privalomas!==false), opt=planned.filter(i=>i.privalomas===false);
+  const netReq=net+req.reduce((a,i)=>a+eff(i),0);
+  const netProj=netReq+opt.reduce((a,i)=>a+eff(i),0);
+  const plannedTotal=sum(planned);
+  const costOf=a=>a.reduce((x,i)=>x+(i.grazinimas?0:(+i.suma||0)),0);
+  const reqCost=costOf(req), optCost=costOf(opt);
+  const paidTotal=sum(paid,i=>!i.grazinimas);
+  return {GJ,GK,commitJ,commitK,paid,planned,req,opt,netReq,J,K,B,U,RJ,RK,tKJ,tJK,net,netProj,plannedTotal,paidTotal,total:paidTotal+plannedTotal,reqCost,optCost};
+}
+
+/* ---------- render ---------- */
+function render(){
+  const c=calc();
+  const rS=(+settings.rolandas||0)/100, mS=(+settings.marius||0)/100;
+  const JK=c.J+c.K;
+  // contributions
+  const box=$("contrib");box.replaceChildren();
+  const card=(key,amt,dotc)=>{
+    const share=JK?amt/JK*100:0;
+    const diff=amt-JK/2;
+    const cm=key==="jonas"?c.commitJ:c.commitK;
+    return h("div",{class:"panel who"},
+      h("div",{class:"name"},h("span",{class:"dot "+dotc}),NAMES[key]),
+      h("div",{class:"big",text:eur(amt)}),
+      cm?h("div",{class:"kv"},h("span",null,"iš jų įsipareigota, dar nesumokėta ("+commitWhat(key)+")"),h("span",{class:"num",text:eur(cm)})):null,
+      h("div",{class:"kv"},h("span",null,"Dalis visų įnašų"),h("span",{class:"num",text:pct.format(share)+" %"})),
+      h("div",{class:"kv"},h("span",null,"Pagal 50 % turėtų būti"),h("span",{class:"num",text:eur(JK/2)})),
+      h("div",{class:"kv"},h("span",null,diff>=0?"Permokėta":"Trūksta"),h("span",{class:"num",text:eur(Math.abs(diff))}))
+    );
+  };
+  box.append(card("jonas",c.J,"j"),card("konsauditas",c.K,"k"),
+    h("div",{class:"panel who"},
+      h("div",{class:"name"},"Iš viso sumokėta"),
+      h("div",{class:"big",text:eur(c.paidTotal)}),
+      c.B?h("div",{class:"kv"},h("span",null,"Iš bendrovės lėšų"),h("span",{class:"num",text:eur(c.B)})):null,
+      c.U?h("div",{class:"kv"},h("span",null,"Mokėtojas nenurodytas"),h("span",{class:"num",text:eur(c.U)})):null
+    ));
+  const sb=$("splitbar");sb.replaceChildren();
+  const jp=JK?c.J/JK*100:50;
+  sb.append(h("div",{class:"j",style:"width:"+jp+"%"}),h("div",{class:"k",style:"width:"+(100-jp)+"%"}),h("div",{class:"mid"}));
+  $("sl-j").textContent="Jonas "+pct.format(jp)+" %";
+  $("sl-k").textContent="Konsauditas "+pct.format(100-jp)+" %";
+
+  // balance
+  const bal=$("balance");bal.replaceChildren();
+  const debtor=c.net>=0?"konsauditas":"jonas", creditor=c.net>=0?"jonas":"konsauditas";
+  const amt=Math.abs(c.net);
+  if(amt<0.005){
+    bal.append(h("div",{class:"verdict"},"Akcininkų įnašai šiuo metu lygūs."));
+  }else{
+    bal.append(h("div",{class:"eyebrow"},"Tarpusavio skola šiandien"),
+      h("div",{class:"verdict"},NAMES[debtor]+" skolingas "+(creditor==="jonas"?"Jonui Staikūnui":"UAB „Konsauditas“")+" ",h("span",{class:"num",text:eur(amt)})),
+      h("div",{class:"muted",style:"font-size:.85rem"},
+        "Skaičiuojama: (Jono sumokėta − Konsaudito sumokėta) ÷ 2 = ("+eur(c.J)+" − "+eur(c.K)+") ÷ 2"+
+        (c.tKJ||c.tJK?", atėmus tarpusavio pervedimus ("+eur(c.tKJ+c.tJK)+")":"")+(c.RJ||c.RK?", atėmus bendrovės grąžintas paskolas ("+eur(c.RJ+c.RK)+")":"")+(c.GJ||c.GK?", atėmus akcininkams išmokėtas palūkanas (Jonui "+eur(c.GJ)+", Konsauditui "+eur(c.GK)+")":"")+". Įskaičiuoti sumokėti ir įsipareigoti (būtinai bus sumokėti) mokėjimai."));
+    if(debtor==="konsauditas"){
+      bal.append(h("div",{class:"look"},
+        h("div",null,h("div",{class:"eyebrow"},"Rolandas Mištautas · "+pct.format(rS*100)+" %"),h("div",{class:"num",style:"font-size:1.05rem",text:eur(amt*rS)})),
+        h("div",null,h("div",{class:"eyebrow"},"Marius Vaškas · "+pct.format(mS*100)+" %"),h("div",{class:"num",style:"font-size:1.05rem",text:eur(amt*mS)}))
+      ));
+    }
+  }
+  {
+    const act=rm.filter(e=>e.busena==="sumoketa"||e.busena==="isipareigota").sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+    const tot=act.reduce((a,e)=>a+(e.kas==="marius"?-1:1)*(+e.dalis||0),0);
+    const at=Math.abs(tot);
+    const det=h("details",{class:"rmdet",id:"rm-det"},
+      h("summary",null,"Rolando ir Mariaus tarpusavio įsipareigojimai: ",at<0.005?"lygu":(tot>0?"Marius skolingas Rolandui ":"Rolandas skolingas Mariui "),at>=0.005?h("span",{class:"num",text:eur(at)}):null),
+      act.length?h("div",{class:"tablebox"},h("table",{style:"min-width:520px"},
+        h("thead",null,h("tr",null,h("th",null,"Terminas"),h("th",null,"Už ką"),h("th",null,"Kas už ką"),h("th",{class:"r"},"Visa suma"),h("th",{class:"r"},"Dengta dalis"))),
+        h("tbody",null,...act.map(e=>h("tr",null,
+          h("td",null,h("span",{class:"num",text:e.data||"—"}),e.busena==="isipareigota"?h("div",null,h("span",{class:"pill late",text:"Įsipareigota"})):h("div",null,h("span",{class:"pill paid",text:"Sumokėta"}))),
+          h("td",null,e.aprasymas||""),
+          h("td",null,e.kas==="marius"?"Marius už Rolandą":"Rolandas už Marių"),
+          (+e.visaSuma)?numCell(e.visaSuma):h("td",{class:"r muted"},"—"),
+          h("td",{class:"r"},h("span",{class:"num",text:eur(e.dalis)}),(+e.visaSuma)?h("div",{class:"note",text:pct.format((+e.dalis)/(+e.visaSuma)*100)+" %"}):null)))),
+        h("tfoot",null,h("tr",null,h("td",{colspan:4},at<0.005?"Balansas":(tot>0?"Marius skolingas Rolandui":"Rolandas skolingas Mariui")),numCell(at))))):h("p",{class:"muted"},"Įrašų nuo 2027 m. dar nėra."),
+      h("div",{class:"note"},"Atskaitos taškas: po 2027 m. atliktų įmokų (NŽT už 2026 m. ir palūkanos Anankoms už 2026 m.) Rolando ir Mariaus balansas lygus 0. Detalizacija vedama nuo 2027 m. įsipareigojimų."));
+    if(window.__rmOpen)det.open=true;det.addEventListener("toggle",()=>{window.__rmOpen=det.open});
+    bal.append(det);
+  }
+  // plan summary
+  {
+    const tot=a=>a.reduce((x,i)=>x+(+i.suma||0),0);
+    const split=a=>{let j=0,k=0;a.forEach(i=>{const s=+i.suma||0;if(i.moketojas==="jonas")j+=s;else if(i.moketojas==="konsauditas")k+=s;else if(i.moketojas!=="bendrove"){j+=s/2;k+=s/2}});return [j,k]};
+    const [rj,rk]=split(c.req),[oj,ok]=split(c.opt);
+    const card=(title,arr,j,k)=>h("div",{class:"panel who"},h("div",{class:"name"},title),h("div",{class:"big",text:eur(tot(arr))}),
+        h("div",{class:"kv"},h("span",null,"Tenka Jonui"),h("span",{class:"num",text:eur(j)})),
+        h("div",{class:"kv"},h("span",null,"Tenka Konsauditui"),h("span",{class:"num",text:eur(k)})),
+        h("div",{class:"kv"},h("span",null,"· Rolandui / Mariui"),h("span",{class:"num",text:eur(k*rS)+" / "+eur(k*mS)})),
+        h("div",{class:"kv"},h("span",null,"Mokėjimų"),h("span",{class:"num",text:String(arr.length)})));
+    $("plan-sum").replaceChildren(card("Privalomi mokėjimai",c.req,rj,rk),card("Projekto plėtra (neprivalomi)",c.opt,oj,ok),
+      h("div",{class:"panel who"},h("div",{class:"name"},"Visas planas"),h("div",{class:"big",text:eur(c.plannedTotal)}),
+        h("div",{class:"kv"},h("span",null,"Tenka Jonui"),h("span",{class:"num",text:eur(rj+oj)})),
+        h("div",{class:"kv"},h("span",null,"Tenka Konsauditui"),h("span",{class:"num",text:eur(rk+ok)}))));
+    const pb2=$("plan-balance");pb2.replaceChildren();
+    const line=(lbl,n)=>{const a=Math.abs(n);return h("div",{class:"kv",style:"font-size:.95rem"},h("span",null,lbl),h("span",null,a<0.005?"lygu":(n>0?"Konsauditas skolingas Jonui ":"Jonas skolingas Konsauditui "),a>=0.005?h("span",{class:"num",text:eur(a)}):null))};
+    pb2.append(h("div",{class:"eyebrow"},"Akcininkų tarpusavio skola"),
+      line("Šiandien (faktas)",c.net),line("Įvykdžius privalomus mokėjimus",c.netReq),line("Įvykdžius visą planą",c.netProj),
+      h("div",{class:"muted",style:"font-size:.85rem"},"Skolą keičia tik mokėjimai, kuriems nurodytas vienas mokėtojas, ir paskolų grąžinimas. Mokėjimai „abu po 50 %“ skolos nekeičia."));
+  }
+
+  // obligations
+  for(const [bodyId,sumId,arr] of [["obl-body","obl-sum",c.req],["opt-body","opt-sum",c.opt]]){
+  const ob=$(bodyId);ob.replaceChildren();
+  const pl=[...arr].sort((a,b)=>(a.data||"9999").localeCompare(b.data||"9999")||(a.eil||0)-(b.eil||0));
+  let oJ=0,oK=0;
+  pl.forEach(i=>{
+    const s=+i.suma||0;
+    let j=0,k=0;
+    if(i.moketojas==="jonas")j=s;else if(i.moketojas==="konsauditas")k=s;else if(i.moketojas==="bendrove"){}else{j=s/2;k=s/2}
+    oJ+=j;oK+=k;
+    const late=i.data&&i.data<today;
+    ob.append(h("tr",null,
+      h("td",null,canWrite?inlineInput(i,"data"):h("span",{class:"num",text:i.data||"—"}),late?h("div",null,h("span",{class:"pill late"},"Vėluoja")):null),
+      h("td",null,canWrite?h("button",{class:"linkbtn",type:"button",onclick:()=>openItem(i),text:i.pavadinimas||"(be pavadinimo)"}):(i.pavadinimas||""),i.pastaba?h("div",{class:"note",text:i.pastaba}):null),
+      h("td",null,h("span",{class:"pill "+PCLS[i.moketojas||""],text:i.moketojas?SHORT[i.moketojas]:"Abu po 50 %"}),i.grazinimas?h("div",{class:"note",text:"grąža: "+SHORT[i.grazinimas]}):null),
+      h("td",{class:"r"},canWrite?inlineInput(i,"suma"):(s?h("span",{class:"num",text:eur(s)}):h("span",{class:"muted"},"suma nenustatyta")),partsNote(i)),
+      numCell(j),numCell(k),
+      h("td",{class:"r"},h("span",{class:"num muted",text:k?eur(k*rS)+" / "+eur(k*mS):"—"}))
+    ));
+  });
+  if(!pl.length)ob.append(h("tr",null,h("td",{colspan:7,class:"empty"},loaded.items?"Mokėjimų nėra.":"Kraunama…")));
+  $(sumId).replaceChildren(
+    h("span",null,"Iš viso: ",h("b",{text:eur(pl.reduce((a,i)=>a+(+i.suma||0),0))})),
+    h("span",null,"Jonui: ",h("b",{text:eur(oJ)})),
+    h("span",null,"Konsauditui: ",h("b",{text:eur(oK)})));
+  }
+
+  $("obl-hint").textContent=canWrite?"Sumą ir terminą galite įvesti tiesiai lentelėje, pakeitimas išsaugomas išėjus iš laukelio. Paspaudę pavadinimą pakeisite mokėtoją, pastabą arba pažymėsite mokėjimą kaip sumokėtą: tada jis pereis į faktą.":"";
+  // filters
+  if(!["visi","jonas","konsauditas"].includes(filter))filter="visi";
+  const F=[["visi","Visi"],["jonas","Jonas"],["konsauditas","Konsauditas"]];
+  const fb=$("filters");fb.replaceChildren(...F.map(([k,l])=>h("button",{class:"chip","aria-pressed":String(filter===k),onclick:()=>{filter=k;try{localStorage.setItem("bf",k)}catch(e){}render()}},l)));
+
+  // payments
+  const pb=$("pay-body");pb.replaceChildren();
+  let list=[...c.paid];
+  if(filter==="jonas"||filter==="konsauditas")list=list.filter(i=>i.moketojas===filter);
+  list.sort((a,b)=>(a.data||"9999").localeCompare(b.data||"9999")||(a.eil||0)-(b.eil||0));
+  let tot=0;
+  list.forEach(i=>{
+    tot+=+i.suma||0;
+    const com=i.busena==="isipareigota";
+    const hasDet=!!(i.pastaba||comps(i)), open=showAllDet||openDet.has(i.id);
+    const tg=hasDet?h("button",{class:"dettg",type:"button","aria-expanded":String(open),title:open?"Suskleisti detales":"Išskleisti detales",
+      onclick:e=>{e.stopPropagation();if(openDet.has(i.id))openDet.delete(i.id);else openDet.add(i.id);render()}},open?"▾ detalės":"▸ detalės"):null;
+    pb.append(h("tr",{class:canWrite?"click":null,onclick:canWrite?()=>openItem(i):null,title:canWrite?"Spauskite, kad redaguotumėte":null},
+      h("td",null,h("span",{class:"num",text:i.data||"—"}),com?h("div",null,h("span",{class:"pill late",text:"Įsipareigota, terminas"})):null),
+      h("td",null,i.pavadinimas||"",tg?h("div",null,tg):null,open&&i.pastaba?h("div",{class:"note",text:i.pastaba}):null),
+      h("td",{class:"muted",text:i.kategorija||""}),
+      h("td",null,h("span",{class:"pill "+PCLS[i.moketojas||""],text:SHORT[i.moketojas||""]}),i.lesos?h("div",{class:"note",text:i.lesos==="toromega"?"iš Toromegos nuomos":"per paskolą bendrovei"}):null),
+      h("td",{text:i.gavejas||""}),
+      h("td",{class:"r"},(+i.suma)?h("span",{class:"num",text:eur(i.suma)}):h("span",{class:"muted"},"—"),open?partsNote(i):null)
+    ));
+  });
+  if(!list.length)pb.append(h("tr",null,h("td",{colspan:6,class:"empty"},loaded.items?(items.length?"Pagal šį filtrą įrašų nėra.":"Mokėjimų dar nėra. Spauskite „+ Naujas mokėjimas“."):"Kraunama…")));
+  $("det-all").textContent=showAllDet?"Suskleisti visas detales":"Išskleisti visas detales";$("det-all").setAttribute("aria-pressed",String(showAllDet));
+  $("pay-foot").replaceChildren(h("tr",null,h("td",{colspan:5},"Iš viso ("+list.length+")"),numCell(tot)));
+  $("pay-hint").textContent=canWrite?"Čia rodomi sumokėti ir įsipareigoti mokėjimai (pažymėti „Įsipareigota“: dar nesumokėti, bet jau įskaičiuoti į balansą). Spauskite eilutę, kad juos pataisytumėte.":"";
+
+  // transfers
+  const tb=$("tr-body");tb.replaceChildren();
+  [...transfers].sort((a,b)=>(a.data||"").localeCompare(b.data||"")).forEach(t=>{
+    tb.append(h("tr",{class:canWrite?"click":null,onclick:canWrite?()=>openTransfer(t):null},
+      h("td",null,h("span",{class:"num",text:t.data||"—"})),
+      h("td",null,h("span",{class:"pill "+PCLS[t.nuo],text:SHORT[t.nuo]||""})),
+      h("td",null,h("span",{class:"pill "+PCLS[t.nuo==="jonas"?"konsauditas":"jonas"],text:t.nuo==="jonas"?"Konsauditas":"Jonas"})),
+      h("td",{text:t.budas||""}),h("td",{class:"muted",text:t.pastaba||""}),numCell(t.suma)));
+  });
+  if(!transfers.length)tb.append(h("tr",null,h("td",{colspan:6,class:"empty"},loaded.tr?"Tarpusavio atsiskaitymų dar nebuvo.":"Kraunama…")));
+
+  // R/M ledger
+  const rmS=[...rm].sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+  let rmPaid=0,rmAll=0;
+  const rb=$("rm-body");rb.replaceChildren();const rpb=$("rmp-body");rpb.replaceChildren();
+  let nF=0,nP=0;
+  rmS.forEach(e=>{
+    const sign=e.kas==="marius"?-1:1, v=(+e.dalis||0)*sign, done=e.busena==="sumoketa"||e.busena==="isipareigota";
+    rmAll+=v; if(done)rmPaid+=v;
+    (done?rb:rpb).append(h("tr",{class:canWrite?"click":null,onclick:canWrite?()=>openRm(e):null},
+      h("td",null,h("span",{class:"num",text:e.data||"—"}),e.busena==="isipareigota"?h("div",null,h("span",{class:"pill late",text:"Įsipareigota"})):null),
+      h("td",null,e.kas==="marius"?"Marius už Rolandą":"Rolandas už Marių"),
+      h("td",null,e.aprasymas||"",e.pastaba?h("div",{class:"note",text:e.pastaba}):null),
+      (+e.visaSuma)?numCell(e.visaSuma):h("td",{class:"r muted"},"—"),numCell(e.dalis)));
+    if(done)nF++;else nP++;
+  });
+  if(!nF)rb.append(h("tr",null,h("td",{colspan:5,class:"empty"},loaded.rm?"Įrašų nuo 2027 m. dar nėra.":"Kraunama…")));
+  if(!nP)rpb.append(h("tr",null,h("td",{colspan:5,class:"empty"},loaded.rm?"Planuojamų dengimų nėra.":"Kraunama…")));
+  const rmb=$("rm-balance");rmb.replaceChildren();
+  const rmTxt=v=>Math.abs(v)<0.005?"Balansas lygus 0":(v>0?"Marius skolingas Rolandui ":"Rolandas skolingas Mariui ");
+  const pb3=$("plan-balance");
+  pb3.append(h("div",{style:"font-size:.9rem;padding-top:6px;border-top:1px solid var(--line)"},"Rolandas ir Marius įvykdžius planą: "+rmTxt(rmAll),Math.abs(rmAll)>=0.005?h("span",{class:"num",text:eur(Math.abs(rmAll))}):null));
+  rmb.append(...[h("div",{class:"eyebrow"},"Šiandien"),
+    h("div",{class:"verdict"},rmTxt(rmPaid),Math.abs(rmPaid)>=0.005?h("span",{class:"num",text:eur(Math.abs(rmPaid))}):null),
+    h("div",{class:"muted",style:"font-size:.85rem"},"Atskaitos taškas: po 2027 m. atliktų įmokų (NŽT už 2026 m. ir palūkanos Anankoms už 2026 m.) Rolando ir Mariaus balansas lygus 0."+" Detalizacija vedama nuo 2027 m. įsipareigojimų; planuojami dengimai rodomi skiltyje „Planas“.")].filter(Boolean));
+
+  // loans
+  const lb=$("loan-body");lb.replaceChildren();
+  let L={suma:0,acc:0,pay:0,mat:0};
+  [...loans].sort((a,b)=>(a.data||"").localeCompare(b.data||"")).forEach(l=>{
+    const out=(+l.suma||0)-(+l.grazinta||0), r=(+l.palukanos||0)/100;
+    const acc=out*r*daysBetween(l.data,today)/365;
+    const mat=out*r*daysBetween(l.data,l.terminas||today)/365;
+    L.suma+=out;L.acc+=acc;L.pay+=loanPaid(l);L.mat+=mat;
+    lb.append(h("tr",{class:canWrite?"click":null,onclick:canWrite?()=>openLoan(l):null},
+      h("td",null,h("span",{class:"num",text:l.data||"—"}),h("div",{class:"note",text:"grąžinti iki "+(l.terminas||"—")})),
+      h("td",null,h("span",{class:"pill "+PCLS[l.davejas||""],text:SHORT[l.davejas||""]})),
+      h("td",null,l.paskirtis||"",l.pastaba?h("div",{class:"note",text:l.pastaba}):null),
+      h("td",{class:"r"},h("span",{class:"num",text:eur(l.suma)}),(+l.grazinta)?h("div",{class:"note",text:"grąžinta "+eur(l.grazinta)}):null),
+      h("td",{class:"r"},h("span",{class:"num",text:pct.format(+l.palukanos||0)+" %"})),
+      numCell(acc),h("td",{class:"r"},h("span",{class:"num",text:eur(loanPaid(l))}),l.kasMen?h("div",{class:"note",text:"mokama kas mėnesį, iki "+monthStart()}):null),numCell(mat)));
+  });
+  if(!loans.length)lb.append(h("tr",null,h("td",{colspan:8,class:"empty"},loaded.loans?"Paskolų nėra.":"Kraunama…")));
+  const byL=w=>loans.filter(l=>l.davejas===w).reduce((a,l)=>{const out=(+l.suma||0)-(+l.grazinta||0);return a+out*(+l.palukanos||0)/100*daysBetween(l.data,today)/365-loanPaid(l)},0);
+  $("loan-sum").replaceChildren(
+    h("span",null,"Negrąžinta paskolų: ",h("b",{text:eur(L.suma)})),
+    h("span",null,"Priskaičiuota palūkanų: ",h("b",{text:eur(L.acc)})),
+    h("span",null,"Nesumokėta palūkanų: Jonui ",h("b",{text:eur(byL("jonas"))}),", Konsauditui ",h("b",{text:eur(byL("konsauditas"))})),
+    h("span",null,"Iki termino iš viso: ",h("b",{text:eur(L.mat)})));
+
+  // rent
+  const nb=$("rent-body");nb.replaceChildren();
+  let RN=0,RV=0;
+  [...rents].sort((a,b)=>(b.menuo||"").localeCompare(a.menuo||"")).forEach(m=>{
+    const got=m.busena!=="laukiama";
+    if(got){RN+=+m.suma||0;RV+=+m.pvm||0}
+    nb.append(h("tr",{class:canWrite?"click":null,onclick:canWrite?()=>openRent(m):null},
+      h("td",null,h("span",{class:"num",text:m.menuo||"—"})),
+      h("td",null,h("span",{class:"pill "+(got?"paid":"plan"),text:got?"Gauta":"Laukiama"})),
+      h("td",{class:"muted",text:m.pastaba||""}),numCell(m.suma),numCell(m.pvm),numCell((+m.suma||0)+(+m.pvm||0))));
+  });
+  if(!rents.length)nb.append(h("tr",null,h("td",{colspan:6,class:"empty"},loaded.rents?"Įmokų dar neįrašyta.":"Kraunama…")));
+  const used=c.paid.filter(i=>i.lesos==="toromega").reduce((a,i)=>a+(+i.suma||0),0);
+  $("rent-sum").replaceChildren(
+    h("span",null,"Gauta be PVM: ",h("b",{text:eur(RN)})),
+    h("span",null,"Panaudota Konsaudito išlaidoms: ",h("b",{text:eur(used)})),
+    h("span",null,"Likutis pagal įrašus: ",h("b",{text:eur(RN-used)})));
+
+  // land
+  const arai=+settings.arai||0, ak=+settings.aroKaina||0;
+  const sk=Array.isArray(settings.sklypai)?settings.sklypai:[];
+  const costReqAll=c.paidTotal+c.reqCost, costAll=costReqAll+c.optCost;
+  $("land").replaceChildren(
+    h("div",{class:"panel who"},h("div",{class:"eyebrow"},"Įsigyta žemė ir patalpos"),h("div",{class:"big",text:pct.format(arai)+" a"}),
+      ...sk.map(x=>h("div",{class:"kv"},h("span",null,x.adresas||""),h("span",{class:"num",text:x.kvm!=null?(x.kvm?pct.format(+x.kvm)+" m²":"plotas nenurodytas"):pct.format(+x.arai||0)+" a"})))),
+    h("div",{class:"panel who"},h("div",{class:"eyebrow"},"1 aro kaina pagal faktą (sumokėta ir įsipareigota)"),h("div",{class:"big",text:arai?eur(c.paidTotal/arai):"—"}),
+      h("div",{class:"kv"},h("span",null,"Sumokėta"),h("span",{class:"num",text:eur(c.paidTotal)}))),
+    h("div",{class:"panel who"},h("div",{class:"eyebrow"},"1 aro kaina, kai viskas bus sumokėta"),h("div",{class:"big",text:arai?eur(costReqAll/arai):"—"}),
+      h("div",{class:"kv"},h("span",null,"Sumokėta + privalomi mokėjimai"),h("span",{class:"num",text:eur(costReqAll)})),
+      h("div",{class:"note"},"Be paskolų grąžinimo (tai ne išlaida) ir be plėtros mokėjimų, kurie pridėtų naujos žemės.")));
+
+  // dashboards: company debts to shareholders, sale forecast
+  {
+    const debt=w=>loans.filter(l=>l.davejas===w).reduce((a,l)=>{const out=(+l.suma||0)-(+l.grazinta||0);const acc=out*(+l.palukanos||0)/100*daysBetween(l.data,today)/365-loanPaid(l);a.p+=out;a.i+=acc;a.pd+=loanPaid(l);a.fut+=out*(+l.palukanos||0)/100*daysBetween(monthStart(),l.terminas||"2028-12-31")/365;return a},{p:0,i:0,pd:0,fut:0});
+    const dj=debt("jonas"),dk=debt("konsauditas");
+    const row=(lbl,v,strong)=>h("div",{class:"kv",style:strong?"font-weight:600":null},h("span",null,lbl),h("span",{class:"num",text:eur(v)}));
+    const sale=arai*ak, profit=sale-costReqAll, half=profit/2, loss=profit<0;
+    const src=settings.aroKainaSaltinis||"plano prielaida (rinkos analizė dar neįrašyta)";
+    $("land").append(
+      debtCard(),
+      saleCard());
+    function debtCard(){
+      const T=dj.p+dj.i+dk.p+dk.i||1;
+      const who=(n,dot,d)=>h("div",{class:"dbt"},
+        h("div",{class:"dbt-h"},h("span",{class:"name"},h("span",{class:"dot "+dot}),n),h("span",{class:"num dbt-v",text:eur(d.p+d.i)})),
+        h("div",{class:"dbt-s"},"paskola "+eur(d.p)+" · šio mėn. palūkanos "+eur(d.i)+" · jau gauta palūkanų "+eur(d.pd)));
+      return h("div",{class:"panel who debtcard"},h("div",{class:"eyebrow"},"UAB „Gražmanta“ skolos akcininkams"),
+        h("div",{class:"big",text:eur(dj.p+dj.i+dk.p+dk.i)}),
+        h("div",{class:"split dbar"},h("div",{class:"j",style:"width:"+((dj.p+dj.i)/T*100).toFixed(1)+"%"}),h("div",{class:"k",style:"width:"+((dk.p+dk.i)/T*100).toFixed(1)+"%"})),
+        who("Jonas Staikūnas","j",dj),who("UAB „Konsauditas“","k",dk),
+        h("div",{class:"note"},"5,4 % metinės, mokamos kas mėnesį · grąžinti iki 2028-12-31"));
+    }
+    function saleCard(){
+      const e0=v=>Math.round(v).toLocaleString("lt-LT")+" €";
+      const col=v=>"var("+(v<0?"--bad":"--good")+")";
+      const mx=Math.max(sale,costReqAll)||1;
+      const bar=(lbl,v,cls)=>h("div",{class:"sbar"},h("div",{class:"sbar-l"},h("span",null,lbl),h("span",{class:"num",text:eur(v)})),h("div",{class:"sbar-t"},h("div",{class:"sbar-f "+cls,style:"width:"+(v/mx*100).toFixed(1)+"%"})));
+      const lo=+settings.aroKainaMin||0, hi=+settings.aroKainaMax||0;
+      const sc=[lo&&["Pesimistinis",lo],["Bazinis",ak],hi&&["Optimistinis",hi]].filter(Boolean);
+      const det=h("details",{class:"rmdet salet"},
+        h("summary",null,"Akcininkų grąža, pelno paskirstymas ir prielaidos"),
+        h("div",{class:"tablebox"},h("table",{class:"ret"},
+          h("thead",null,h("tr",null,h("th",null,""),h("th",{class:"num"},"Gautos palūkanos"),h("th",{class:"num"},"Dar gaus palūkanų"),h("th",{class:"num"},"Įnašo sumažėjimas balanse"),h("th",{class:"num"},"Pelno dalis (50 %)"),h("th",{class:"num"},"Grąža iš viso"))),
+          h("tbody",null,...[["Jonas Staikūnas",dj,dk],["UAB „Konsauditas“",dk,dj]].map(([n,d,o])=>{const be=-((d.pd+d.fut)-(o.pd+o.fut))/2;return h("tr",null,h("td",null,n),h("td",{class:"num",text:eur(d.pd)}),h("td",{class:"num",text:eur(d.fut)}),h("td",{class:"num",text:eur(be)}),h("td",{class:"num",text:eur(half)}),h("td",{class:"num",style:"font-weight:600",text:eur(d.pd+d.fut+be+half)}))})))),
+        h("div",{class:"note",style:"margin-bottom:8px"},"Palūkanos už akcininkų paskolas yra investicijos grąža: jos mokamos iš bendrovės apyvartinių lėšų (po 50 %) ir mažina gavėjo įnašą, kaip ir paskolos grąžinimas. Į savikainą jos neįskaičiuojamos. „Dar gaus“ – nuo šio mėnesio iki paskolų grąžinimo termino; „Įnašo sumažėjimas balanse“ – kiek dėl palūkanų pasikeis tarpusavio balansas."),
+        h("div",{class:"sale-lbl"},"Konsaudito grąža akcininkams"),
+        row("· Rolandui ("+pct.format(rS*100)+" %)",(dk.pd+dk.fut+half)*rS),row("· Mariui ("+pct.format(mS*100)+" %)",(dk.pd+dk.fut+half)*mS),
+        h("div",{class:"note",style:"margin-top:8px",text:"Šaltinis: "+src+(settings.aroKainaData?" (atnaujinta "+settings.aroKainaData+")":"")+"."}),
+        h("div",{class:"note"},"Savikaina = sumokėta ir įsipareigota + privalomi plano mokėjimai (įskaitant visas NŽT palūkanas pagal grafiką iki 2037 m.), be paskolų grąžinimo, akcininkams mokamų palūkanų ir plėtros. Prieš mokesčius. Prielaidas keiskite skirtuke „Planas“."));
+      const endBox=h("div",{class:"endbox",hidden:!window.__endOpen});
+      const endBtn=h("button",{type:"button",class:"endbtn","aria-expanded":String(!!window.__endOpen),onclick:()=>{window.__endOpen=!window.__endOpen;endBox.hidden=!window.__endOpen;endBtn.setAttribute("aria-expanded",String(!!window.__endOpen));endBtn.firstChild.textContent=window.__endOpen?"▾ ":"▸ "}},h("span",null,window.__endOpen?"▾ ":"▸ "),"Kas gautųsi, jei projektas būtų užbaigtas šiandien");
+      const drawEnd=()=>{
+        const p=window.__endP||ak, S=arai*p;
+        const pl=c.planned.filter(i=>i.privalomas!==false&&!i.grazinimas);
+        const shareRest=pl.filter(i=>i.kategorija==="Akcijų įsigijimas"&&!/palūkan/i.test(i.pavadinimas||"")).reduce((a,i)=>a+(+i.suma||0),0);
+        const nztRest=pl.filter(i=>i.kategorija==="Žemė (NŽT)").reduce((a,i)=>a+(+(i.pagrindine||i.suma)||0),0);
+        const LJ=dj.p+dj.i, LK=dk.p+dk.i;
+        const E=S-shareRest-nztRest-LJ-LK;
+        const netEnd=c.net-LJ/2+LK/2;
+        const cashJ=LJ+E/2+netEnd, cashK=LK+E/2-netEnd;
+        const resJ=cashJ-c.J, resK=cashK-c.K;
+        const sgn=v=>(v>0?"+":"")+eur(v);
+        const wf=(lbl,v,cls)=>h("div",{class:"kv"+(cls?" "+cls:"")},h("span",null,lbl),h("span",{class:"num",text:v<0?"− "+eur(-v):eur(v)}));
+        const chips=h("div",{class:"endsc"},...sc.map(([n,k])=>h("button",{type:"button",class:"chip"+(k===p?" on":""),onclick:()=>{window.__endP=k;drawEnd()}},n+" · "+e0(k)+"/a")));
+        const tr=(n,dot,inv,loan,half,bal,cash,res)=>h("tr",null,h("td",null,h("span",{class:"name"},h("span",{class:"dot "+dot}),n)),
+          h("td",{class:"num",text:eur(inv)}),h("td",{class:"num",text:eur(loan)}),h("td",{class:"num",text:eur(half)}),h("td",{class:"num",text:sgn(bal)}),
+          h("td",{class:"num",style:"font-weight:600",text:eur(cash)}),h("td",{class:"num",style:"font-weight:600;color:"+col(res),text:sgn(res)}));
+        endBox.replaceChildren(
+          h("div",{class:"sale-lbl"},"Pardavimo scenarijus"),chips,
+          h("div",{class:"endgrid"},
+            h("div",null,
+              wf("Pardavimas ("+pct.format(arai)+" a × "+e0(p)+")",S),
+              wf("Akcijų kainos likutis Anankoms",-shareRest),
+              wf("NŽT skolos likutis (be būsimų palūkanų)",-nztRest),
+              wf("Paskolos Jonui su palūkanomis",-LJ),
+              wf("Paskola Konsauditui su palūkanomis",-LK),
+              h("div",{class:"kv endtot"},h("span",null,"Lieka akcininkams (50/50)"),h("span",{class:"num",style:"color:"+col(E),text:eur(E)}))),
+            h("div",{class:"tablebox"},h("table",{class:"ret"},
+              h("thead",null,h("tr",null,h("th",null,""),h("th",{class:"num"},"Įnešta (grynai)"),h("th",{class:"num"},"Grąžinama paskola"),h("th",{class:"num"},"Likučio dalis"),h("th",{class:"num"},"Tarpusavio atsiskaitymas"),h("th",{class:"num"},"Gauna iš viso"),h("th",{class:"num"},"Rezultatas"))),
+              h("tbody",null,
+                tr("Jonas Staikūnas","j",c.J,LJ,E/2,netEnd,cashJ,resJ),
+                tr("UAB „Konsauditas“","k",c.K,LK,E/2,-netEnd,cashK,resK),
+                h("tr",{class:"sub"},h("td",null,"· Rolandas "+pct.format(rS*100)+" %"),h("td",{class:"num",text:eur(c.K*rS)}),h("td",null),h("td",null),h("td",null),h("td",{class:"num",text:eur(cashK*rS)}),h("td",{class:"num",style:"color:"+col(resK),text:sgn(resK*rS)})),
+                h("tr",{class:"sub"},h("td",null,"· Marius "+pct.format(mS*100)+" %"),h("td",{class:"num",text:eur(c.K*mS)}),h("td",null),h("td",null),h("td",null),h("td",{class:"num",text:eur(cashK*mS)}),h("td",{class:"num",style:"color:"+col(resK),text:sgn(resK*mS)})))))),
+          h("div",{class:"note"},(netEnd>=0?"Tarpusavio atsiskaitymas: Konsauditas sumoka Jonui ":"Tarpusavio atsiskaitymas: Jonas sumoka Konsauditui ")+eur(Math.abs(netEnd))+" (šiandienos balansas, sumažintas grąžintomis paskolomis). Įnešta – sumokėta ir įsipareigota, atėmus jau gautas palūkanas ir grąžinimus. Neįskaičiuota: būsimos palūkanos Anankoms ir NŽT, architekto galutinis mokėjimas, mokesčiai, Toromegos nuomos likutis."));
+      };
+      drawEnd();
+      if(window.__saleOpen)det.open=true;det.addEventListener("toggle",()=>{window.__saleOpen=det.open});
+      const be=arai?costReqAll/arai:0;
+      const chart=h("div",{class:"schart"},h("div",{class:"schart-t"},"Pelnas priklausomai nuo aro pardavimo kainos"));
+      if(arai){
+        const ps=[ak,be,...sc.map(x=>x[1])].filter(x=>x>0);
+        let x0=Math.floor((Math.min(...ps)-3000)/1000)*1000, x1=Math.ceil((Math.max(...ps)+3000)/1000)*1000; if(x0<0)x0=0;
+        const W=600,H=250,L=64,R=14,T=14,B=34, f=p=>arai*p-costReqAll;
+        let y0=Math.min(f(x0),0),y1=Math.max(f(x1),0); const pad=(y1-y0)*.08||1; y0-=pad;y1+=pad;
+        const X=p=>L+(p-x0)/(x1-x0)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+        const k0=v=>(Math.round(v/1000)||0).toLocaleString("lt-LT")+" k";
+        const stepY=(()=>{const r=(y1-y0)/6,m=Math.pow(10,Math.floor(Math.log10(r)));return [1,2,2.5,5,10].map(z=>z*m).find(z=>z>=r)})();
+        let g="";
+        for(let v=Math.ceil(y0/stepY)*stepY;v<=y1;v+=stepY)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k0(v)} €</text>`;
+        const sx=(x1-x0)>14000?2000:1000;
+        for(let p=Math.ceil(x0/sx)*sx;p<=x1;p+=sx)g+=`<text x="${X(p)}" y="${H-B+16}" text-anchor="middle">${(p/1000).toLocaleString("lt-LT")} k</text>`;
+        g+=`<text x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle">aro kaina, €</text>`;
+        const zy=Y(0), bx=Math.min(Math.max(be,x0),x1);
+        if(be>x0)g+=`<polygon points="${X(x0)},${zy} ${X(x0)},${Y(f(x0))} ${X(bx)},${Y(f(bx))} ${X(bx)},${zy}" style="fill:var(--bad);opacity:.14"/>`;
+        if(be<x1)g+=`<polygon points="${X(bx)},${zy} ${X(bx)},${Y(f(bx))} ${X(x1)},${Y(f(x1))} ${X(x1)},${zy}" style="fill:var(--good);opacity:.16"/>`;
+        g+=`<line x1="${L}" x2="${W-R}" y1="${zy}" y2="${zy}" style="stroke:var(--fg);stroke-width:1"/>`;
+        g+=`<line x1="${X(x0)}" y1="${Y(f(x0))}" x2="${X(x1)}" y2="${Y(f(x1))}" style="stroke:var(--fg);stroke-width:2"/>`;
+        if(be>x0&&be<x1)g+=`<line x1="${X(be)}" x2="${X(be)}" y1="${T}" y2="${H-B}" style="stroke:var(--muted);stroke-dasharray:3 3"/><circle cx="${X(be)}" cy="${zy}" r="4" style="fill:var(--surface);stroke:var(--fg);stroke-width:1.5"/><text class="lbl" x="${X(be)+6}" y="${T+10}">lūžio taškas ${(Math.round(be/100)*100).toLocaleString("lt-LT")} €/a</text>`;
+        sc.forEach(([n,k])=>{const v=f(k),c=v<0?"--bad":"--good",up=v>=0;g+=`<circle cx="${X(k)}" cy="${Y(v)}" r="${k===ak?6:4.5}" style="fill:var(${c});stroke:var(--surface);stroke-width:2"/><text class="lbl" x="${X(k)}" y="${Y(v)+(up?-10:18)}" text-anchor="middle">${n}: ${up?"+":""}${k0(v)} €</text>`});
+        const box=h("div");box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pelno priklausomybė nuo aro kainos">${g}</svg>`;
+        chart.append(box,h("div",{class:"schart-n",text:"Žalia sritis – pelnas, raudona – nuostolis. Savikaina "+e0(costReqAll)+", "+pct.format(arai)+" a."}));
+      }
+      return h("div",{class:"panel who salecard"},h("div",{class:"eyebrow"},"Numatoma pardavimo kaina ir rezultatas"),
+        h("div",{class:"sale-grid"},h("div",{class:"sale-left"},
+        h("div",{class:"sale-head"},
+          h("div",null,h("div",{class:"sale-lbl"},loss?"Numatomas nuostolis":"Numatomas pelnas"),h("div",{class:"big",style:"color:"+col(profit),text:(profit>0?"+":"")+eur(profit)})),
+          h("div",{class:"sale-price"},h("div",{class:"sale-lbl"},"Aro kaina"),h("div",{class:"num",text:eur(ak)+" / a"}))),
+        bar("Pardavimas, "+pct.format(arai)+" a",sale,"good"),
+        bar("Savikaina",costReqAll,"cost"),h("div",{class:"dbt-s",style:"margin-top:-4px"},"Įskaitant visas NŽT palūkanas pagal grafiką iki 2037 m. ("+e0(c.req.filter(i=>i.kategorija==="Žemė (NŽT)").reduce((a,i)=>a+((+i.suma||0)-(+(i.pagrindine||i.suma)||0)),0))+"), tarsi žemė būtų išmokama iki galo."),
+        sc.length>1?h("div",{class:"scen"},h("div",{class:"sale-lbl"},"Pelnas pagal scenarijus"),...sc.map(([n,k])=>{const pr=arai*k-costReqAll;return h("div",{class:"scen-c"+(k===ak?" on":"")},h("span",null,n+" · "+e0(k)+"/a"),h("span",{class:"num scen-p",style:"color:"+col(pr),text:(pr>0?"+":"")+e0(pr)}))})):null,
+        arai?h("div",{class:"kv"},h("span",null,"Lūžio taškas (be nuostolio)"),h("span",{class:"num",text:e0(be)+" / a"})):null),
+        chart),
+        det,endBtn,endBox);
+    }
+  }
+
+  // cash need
+  {
+    const unpaid=items.filter(i=>i.busena!=="sumoketa");
+    const isReq=i=>i.busena==="isipareigota"||i.privalomas!==false;
+    const yr=i=>{const y=(i.data||"").slice(0,4);if(!y)return "be";return +y<=2028?y:"2029+"};
+    const rows={};const keys=[];
+    const add=(k,f,v)=>{if(!rows[k]){rows[k]={req:0,j:0,k:0,opt:0,its:[]};keys.push(k)}rows[k][f]+=v};
+    let tReq=0,tOpt=0,tJ=0,tK=0;
+    unpaid.forEach(i=>{const s=+i.suma||0,k=yr(i);add(k,"req",0);rows[k].its.push(i);
+      if(isReq(i)){add(k,"req",s);tReq+=s;let j=0,kk=0;if(i.moketojas==="jonas")j=s;else if(i.moketojas==="konsauditas")kk=s;else if(i.moketojas!=="bendrove"){j=s/2;kk=s/2}add(k,"j",j);add(k,"k",kk);tJ+=j;tK+=kk}
+      else{add(k,"opt",s);tOpt+=s}});
+    const order=k=>k==="be"?9999:k==="2029+"?2029:+k;
+    keys.sort((a,b)=>order(a)-order(b));
+    const lbl=k=>k==="be"?"Be termino":k==="2029+"?"2029–2038 (NŽT ir kt.)":k===today.slice(0,4)?k+" (iki metų galo)":k;
+    $("cash").replaceChildren(
+      h("div",{class:"sec-head"},h("div",null,h("div",{class:"eyebrow"},"Finansavimo poreikis (visi būsimi mokėjimai)"),h("div",{class:"big",text:eur(tReq+tOpt)})),
+        h("div",{class:"sumrow"},h("span",null,"Privaloma: ",h("b",{text:eur(tReq)})),h("span",null,"Plėtra: ",h("b",{text:eur(tOpt)})),
+          h("span",null,"Jonui: ",h("b",{text:eur(tJ)})),h("span",null,"Konsauditui: ",h("b",{text:eur(tK)})),
+          h("span",null,"(R. M. ",h("b",{text:eur(tK*rS)}),", M. V. ",h("b",{text:eur(tK*mS)}),")"))),
+      h("div",{class:"eyebrow",style:"margin-top:12px"},"Pinigų poreikis pagal metus (pagal mokėjimo terminą)"),
+      h("div",{class:"tablebox",style:"margin-top:6px"},h("table",{style:"min-width:640px"},
+        h("thead",null,h("tr",null,h("th",null,"Metai"),h("th",{class:"r"},"Privaloma"),h("th",{class:"r"},"Jonas"),h("th",{class:"r"},"Konsauditas"),h("th",{class:"r"},"Plėtra"),h("th",{class:"r"},"Iš viso"))),
+        h("tbody",null,...keys.flatMap(k=>{const v=rows[k];const op=(window.__cashOpen=window.__cashOpen||new Set()).has(k);
+          const tg=h("button",{type:"button",class:"dettg",style:"font-size:.92rem;color:var(--fg);font-weight:600","aria-expanded":String(op),onclick:()=>{op?window.__cashOpen.delete(k):window.__cashOpen.add(k);render()}},(op?"▾ ":"▸ ")+lbl(k));
+          const main=h("tr",null,h("td",null,tg),numCell(v.req),numCell(v.j),numCell(v.k),v.opt?numCell(v.opt):h("td",{class:"r muted"},"—"),numCell(v.req+v.opt));
+          if(!op)return [main];
+          const sub=[...v.its].sort((a,b)=>(a.data||"").localeCompare(b.data||"")).map(i=>{const s=+i.suma||0,rq=isReq(i);let j=0,kk=0;if(rq){if(i.moketojas==="jonas")j=s;else if(i.moketojas==="konsauditas")kk=s;else if(i.moketojas!=="bendrove"){j=s/2;kk=s/2}}
+            return h("tr",{class:"cashsub"},h("td",null,h("div",null,i.pavadinimas||""),h("div",{class:"note",text:(i.data||"be termino")+(i.busena==="isipareigota"?" · įsipareigota":"")+(i.moketojas==="bendrove"?" · iš apyvartinių lėšų":"")})),
+              rq?numCell(s):h("td",{class:"r muted"},"—"),j?numCell(j):h("td",{class:"r muted"},"—"),kk?numCell(kk):h("td",{class:"r muted"},"—"),rq?h("td",{class:"r muted"},"—"):numCell(s),numCell(s))});
+          return [main,...sub]})),
+        h("tfoot",null,h("tr",null,h("td",null,"Iš viso"),numCell(tReq),numCell(tJ),numCell(tK),numCell(tOpt),numCell(tReq+tOpt))))),
+      h("div",{class:"note"},"Įskaičiuoti įsipareigoti ir planuojami mokėjimai, įskaitant paskolų akcininkams grąžinimą su palūkanomis (2028-12-31). Mokėjimai be nurodyto mokėtojo dalijami po 50 %. NŽT įmoka už metus mokama iki kitų metų sausio 15 d., todėl patenka į kitus metus. Plėtros mokėjimai be sumų rodomi kaip 0."));
+  }
+
+  // NŽT schedule (plan)
+  const nz=items.filter(i=>i.busena!=="sumoketa").filter(i=>(+i.pagrindine||0)||(+i.palukanos||0)).sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+  const nb2=$("nzt-body");nb2.replaceChildren();let nA=0,nB=0;
+  nz.forEach(i=>{const a=+i.pagrindine||0,b=+i.palukanos||0;nA+=a;nB+=b;
+    nb2.append(h("tr",null,h("td",null,h("span",{class:"num",text:i.data||"—"})),h("td",null,i.pavadinimas||""),
+      h("td",null,h("span",{class:"pill "+PCLS[i.moketojas||""],text:i.moketojas?SHORT[i.moketojas]:"Abu po 50 %"})),numCell(a),numCell(b),numCell(+i.suma||0)))});
+  if(!nz.length)nb2.append(h("tr",null,h("td",{colspan:6,class:"empty"},loaded.items?"Planuojamų NŽT įmokų nėra.":"Kraunama…")));
+  $("nzt-foot").replaceChildren(h("tr",null,h("td",{colspan:3},"Iš viso"),numCell(nA),numCell(nB),numCell(nA+nB)));
+
+  // project
+  const sale=arai*ak, profit=sale-costAll, half=profit/2;
+  const pr=$("proj");pr.replaceChildren(
+    h("div",{class:"panel who"},h("h3",null,"Savikaina"),
+      h("div",{class:"kv"},h("span",null,"Sumokėta (faktas)"),h("span",{class:"num",text:eur(c.paidTotal)})),
+      h("div",{class:"kv"},h("span",null,"Privalomi mokėjimai"),h("span",{class:"num",text:eur(c.reqCost)})),
+      h("div",{class:"kv"},h("span",null,"Plėtros mokėjimai"),h("span",{class:"num",text:eur(c.optCost)})),
+      h("div",{class:"kv"},h("span",null,"Iš viso išlaidų"),h("span",{class:"num",text:eur(costAll)})),
+      h("div",{class:"note"},"Paskolų grąžinimas į išlaidas neįtrauktas.")),
+    h("div",{class:"panel who"},h("h3",null,"Pardavimo prielaida"),
+      h("div",{class:"kv"},h("span",null,"1 aro kaina"),h("span",{class:"num",text:eur(ak)})),
+      h("div",{class:"kv"},h("span",null,"Viso projekto kaina"),h("span",{class:"num",text:eur(sale)})),
+      h("div",{class:"kv"},h("span",null,"Pelnas"),h("span",{class:"num",text:eur(profit)}))),
+    h("div",{class:"panel who"},h("h3",null,"Pelno dalys"),
+      h("div",{class:"kv"},h("span",null,"Jonas Staikūnas 50 %"),h("span",{class:"num",text:eur(half)})),
+      h("div",{class:"kv"},h("span",null,"UAB „Konsauditas“ 50 %"),h("span",{class:"num",text:eur(half)})),
+      h("div",{class:"kv"},h("span",null,"· Rolandas Mištautas "+pct.format(rS*100)+" %"),h("span",{class:"num",text:eur(half*rS)})),
+      h("div",{class:"kv"},h("span",null,"· Marius Vaškas "+pct.format(mS*100)+" %"),h("span",{class:"num",text:eur(half*mS)})))
+  );
+
+  ["add-item","add-tr","edit-set","add-rm","add-loan","add-rent","add-plan","add-opt","add-rmp"].forEach(id=>$(id).hidden=!canWrite);
+}
+
+/* ---------- modals ---------- */
+function closeModal(){$("modal-root").replaceChildren()}
+function modal(title,body,onSave,onDelete){
+  const err=h("div",{class:"err",role:"alert"});
+  let confirmDel=false;
+  const delBtn=onDelete?h("button",{class:"danger",type:"button",onclick:async()=>{
+    if(!confirmDel){confirmDel=true;delBtn.textContent="Tikrai ištrinti?";return}
+    try{await onDelete();closeModal()}catch(e){err.textContent="Nepavyko ištrinti: "+(e&&e.message||e)}
+  }},"Ištrinti"):null;
+  const form=h("form",{class:"modal",onsubmit:async ev=>{ev.preventDefault();err.textContent="";
+    try{const m=await onSave();if(m){err.textContent=m;return}closeModal()}catch(e){err.textContent="Nepavyko išsaugoti: "+(e&&e.message||e)}}},
+    h("h2",null,title),body,err,
+    h("div",{class:"actions"},delBtn,h("span",{class:"spacer"}),h("button",{type:"button",onclick:closeModal},"Atšaukti"),h("button",{class:"primary",type:"submit"},"Išsaugoti")));
+  const bg=h("div",{class:"modal-bg",onclick:e=>{if(e.target===bg)closeModal()}},form);
+  $("modal-root").replaceChildren(bg);
+  const first=form.querySelector("input,select");if(first)first.focus();
+}
+const sel=(id,opts,val)=>h("select",{id},...opts.map(([v,l])=>{const o=h("option",{value:v},l);if(v===(val??""))o.selected=true;return o}));
+const parseNum=s=>{const n=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isNaN(n)?null:n};
+
+function shortName(i){
+  const n=i.pavadinimas||"";const y=(n.match(/20\d\d/)||[])[0]||(i.data||"").slice(0,4);
+  if(/NŽT/i.test(n))return "NŽT už "+y+" m.";
+  if(/palūkan/i.test(n))return "palūkanos už "+y+" m.";
+  return n;
+}
+function commitWhat(key){return items.filter(i=>i.busena==="isipareigota"&&i.moketojas===key).map(shortName).join(", ")}
+function comps(i){
+  if(Array.isArray(i.sudetis)&&i.sudetis.length)return i.sudetis;
+  const a=+i.pagrindine||0,b=+i.palukanos||0;
+  if(a||b)return [{pavadinimas:"skola",suma:a},{pavadinimas:"palūkanos",suma:b}];
+  return null;
+}
+function partsNote(i){
+  const c=comps(i);if(!c)return null;
+  const t=c.reduce((x,y)=>x+(+y.suma||0),0);
+  const box=h("div",{class:"parts-list"},...c.map(x=>h("div",{class:"parts"},(x.pavadinimas||"")+" ",h("span",{text:eur(x.suma)}))));
+  if(Math.abs(t-(+i.suma||0))>0.005)box.append(h("div",{class:"parts",style:"color:var(--bad)"},"sudėtis: "+eur(t)+" ≠ suma"));
+  return box;
+}
+function inlineInput(i,field){
+  const isAmt=field==="suma";
+  const inp=h("input",{id:"in-"+field+"-"+i.id,class:isAmt?"amt":"dt",type:isAmt?"text":"date",inputmode:isAmt?"decimal":null,
+    value:isAmt?((+i.suma)?String(i.suma).replace(".",","):""):(i.data||""),placeholder:isAmt?"įveskite sumą":null,"aria-label":(isAmt?"Suma: ":"Terminas: ")+(i.pavadinimas||"")});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")inp.blur()});
+  inp.addEventListener("change",async()=>{
+    let v;
+    if(isAmt){v=inp.value.trim()===""?0:parseNum(inp.value);if(v==null||v<0){inp.setCustomValidity("Įveskite skaičių");inp.reportValidity();return}v=Math.round(v*100)/100}
+    else v=inp.value||"";
+    inp.setCustomValidity("");
+    try{await db.collection("irasai").doc(i.id).update({[field]:v,atnaujinta:new Date().toISOString()});inp.classList.add("saved")}
+    catch(e){setStatus("Nepavyko išsaugoti: "+(e&&e.code||""))}
+  });
+  return inp;
+}
+function openItem(it,defBusena,defPriv){
+  const isNew=!it;it=it||{busena:defBusena||"sumoketa",moketojas:"",kategorija:"Kita",data:defBusena==="planuojama"?"":today,privalomas:defPriv!==false};
+  const f={
+    pav:h("input",{id:"f-pav",value:it.pavadinimas||"",required:true}),
+    suma:h("input",{id:"f-suma",inputmode:"decimal",value:it.suma!=null&&+it.suma?String(it.suma).replace(".",","):""}),
+    mok:sel("f-mok",[["jonas","Jonas Staikūnas"],["konsauditas","UAB „Konsauditas“"],["bendrove","Bendrovė (apyvartinės lėšos)"],["","Nenurodyta / abu po 50 %"]],it.moketojas||""),
+    bus:sel("f-bus",[["sumoketa","Sumokėta"],["isipareigota","Įsipareigota (bus sumokėta, įskaičiuojama į balansą)"],["planuojama","Planuojama"]],["sumoketa","isipareigota"].includes(it.busena)?it.busena:"planuojama"),
+    data:h("input",{id:"f-data",type:"date",value:it.data||""}),
+    gav:h("input",{id:"f-gav",value:it.gavejas||"",placeholder:"pvz. NŽT, notaras, pardavėjas, sąskaita"}),
+    kat:sel("f-kat",CATS.map(c=>[c,c]),it.kategorija||"Kita"),
+    les:sel("f-les",Object.entries(LESOS),it.lesos||""),
+    prv:sel("f-prv",[["1","Privalomas"],["0","Projekto plėtra (neprivalomas)"]],it.privalomas===false?"0":"1"),
+    grz:sel("f-grz",[["","Ne"],["jonas","Taip, Jonui"],["konsauditas","Taip, Konsauditui"]],it.grazinimas||""),
+    pa:h("input",{id:"f-pa",inputmode:"decimal",value:(+it.pagrindine)?String(it.pagrindine).replace(".",","):""}),
+    pl:h("input",{id:"f-pl",inputmode:"decimal",value:(+it.palukanos)?String(it.palukanos).replace(".",","):""}),
+    sud:h("textarea",{id:"f-sud",placeholder:"Kaina be PVM; 130000\nPVM; 27300"},Array.isArray(it.sudetis)?it.sudetis.map(x=>x.pavadinimas+"; "+String(x.suma).replace(".",",")).join("\n"):""),
+    pst:h("textarea",{id:"f-pst"},it.pastaba||"")
+  };
+  const dl=h("span",null,f.bus.value==="sumoketa"?"Mokėjimo data":"Terminas");
+  f.bus.addEventListener("change",()=>dl.textContent=f.bus.value==="sumoketa"?"Mokėjimo data":"Terminas");
+  const body=h("div",{class:"form"},
+    h("label",{class:"full"},"Mokėjimo pavadinimas",f.pav),
+    h("label",null,"Suma, EUR",f.suma),h("label",null,"Būsena",f.bus),
+    h("label",null,"Kas moka",f.mok),h("label",null,dl,f.data),
+    h("label",{class:"full"},"Kam / kur sumokėta",f.gav),
+    h("label",null,"Kategorija",f.kat),h("label",null,"Lėšų šaltinis",f.les),
+    h("label",null,"Iš jų skola (nebūtina)",f.pa),h("label",null,"Iš jų palūkanos (nebūtina)",f.pl),
+    h("label",{class:"full"},"Sumos sudėtis (nebūtina, kiekvienoje eilutėje: pavadinimas; suma)",f.sud),
+    h("label",null,"Plano grupė",f.prv),h("label",null,"Ar tai grąža akcininkui (paskolos ar palūkanų išmokėjimas, mažina jo įnašą)?",f.grz),
+    h("label",{class:"full"},"Pastaba",f.pst));
+  modal(isNew?(it.busena==="planuojama"?"Naujas planuojamas mokėjimas":"Naujas faktinis mokėjimas"):"Redaguoti mokėjimą",body,async()=>{
+    const pa=parseNum(f.pa.value)||0, pl=parseNum(f.pl.value)||0;
+    const sud=f.sud.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const k=l.lastIndexOf(";");return {pavadinimas:(k>0?l.slice(0,k):l).trim(),suma:k>0?parseNum(l.slice(k+1)):null}});
+    if(sud.some(x=>x.suma==null))return "Sudėties eilutėse po kabliataškio įrašykite sumą.";
+    let s=f.suma.value.trim()===""?0:parseNum(f.suma.value);
+    if(sud.length&&!s)s=Math.round(sud.reduce((a,x)=>a+x.suma,0)*100)/100;
+    if((pa||pl)&&(!s||Math.abs(s-(pa+pl))>0.005))s=Math.round((pa+pl)*100)/100;
+    if(!f.pav.value.trim())return "Įrašykite pavadinimą.";
+    if(s==null||s<0)return "Suma turi būti teigiamas skaičius, pvz. 1250,50.";
+    const doc={pavadinimas:f.pav.value.trim(),suma:Math.round(s*100)/100,moketojas:f.mok.value,busena:f.bus.value,data:f.data.value||"",
+      gavejas:f.gav.value.trim(),kategorija:f.kat.value,lesos:f.les.value,privalomas:f.prv.value==="1",grazinimas:f.grz.value,pagrindine:pa,palukanos:pl,sudetis:sud,pastaba:f.pst.value.trim(),eil:it.eil||Date.now(),saltinis:it.saltinis||"",atnaujinta:new Date().toISOString()};
+    const ref=isNew?db.collection("irasai").doc():db.collection("irasai").doc(it.id);
+    await ref.set(doc);
+  },isNew?null:()=>db.collection("irasai").doc(it.id).delete());
+}
+
+function openTransfer(t){
+  const isNew=!t;t=t||{nuo:"konsauditas",data:today};
+  const f={nuo:sel("t-nuo",[["konsauditas","UAB „Konsauditas“ → Jonui"],["jonas","Jonas → UAB „Konsauditas“"]],t.nuo),
+    suma:h("input",{id:"t-suma",inputmode:"decimal",value:t.suma?String(t.suma).replace(".",","):"",required:true}),
+    data:h("input",{id:"t-data",type:"date",value:t.data||""}),
+    budas:h("input",{id:"t-budas",value:t.budas||"",placeholder:"pvz. pavedimu į Jono sąskaitą"}),
+    pst:h("textarea",{id:"t-pst"},t.pastaba||"")};
+  modal(isNew?"Naujas tarpusavio atsiskaitymas":"Redaguoti atsiskaitymą",h("div",{class:"form"},
+    h("label",{class:"full"},"Kryptis",f.nuo),h("label",null,"Suma, EUR",f.suma),h("label",null,"Data",f.data),
+    h("label",{class:"full"},"Kaip / kur pervesta",f.budas),h("label",{class:"full"},"Pastaba",f.pst)),async()=>{
+    const s=parseNum(f.suma.value);if(!s||s<=0)return "Įrašykite sumą, pvz. 5000.";
+    const doc={nuo:f.nuo.value,suma:Math.round(s*100)/100,data:f.data.value||"",budas:f.budas.value.trim(),pastaba:f.pst.value.trim()};
+    await (isNew?db.collection("atsiskaitymai").doc():db.collection("atsiskaitymai").doc(t.id)).set(doc);
+  },isNew?null:()=>db.collection("atsiskaitymai").doc(t.id).delete());
+}
+
+function openLoan(l){
+  const isNew=!l;l=l||{davejas:"jonas",palukanos:5.4,data:today,terminas:"2028-12-31"};
+  const n=v=>v!=null&&v!==""?String(v).replace(".",","):"";
+  const f={d:sel("l-d",[["jonas","Jonas Staikūnas"],["konsauditas","UAB „Konsauditas“"]],l.davejas),
+    s:h("input",{id:"l-s",inputmode:"decimal",value:n(l.suma),required:true}),p:h("input",{id:"l-p",inputmode:"decimal",value:n(l.palukanos)}),
+    da:h("input",{id:"l-da",type:"date",value:l.data||""}),t:h("input",{id:"l-t",type:"date",value:l.terminas||""}),
+    pa:h("input",{id:"l-pa",value:l.paskirtis||""}),g:h("input",{id:"l-g",inputmode:"decimal",value:n(l.grazinta)}),
+    ps:h("input",{id:"l-ps",inputmode:"decimal",value:n(l.palukanosSumoketa)}),
+    km:sel("l-km",[["1","Kas mėnesį (laikoma sumokėtomis iki einamojo mėnesio)"],["0","Kartu su paskola / pagal įrašytą sumą"]],l.kasMen===false?"0":(l.kasMen?"1":(isNew?"1":"0"))),pst:h("textarea",{id:"l-pst"},l.pastaba||"")};
+  modal(isNew?"Nauja paskola bendrovei":"Redaguoti paskolą",h("div",{class:"form"},
+    h("label",null,"Paskolos davėjas",f.d),h("label",null,"Suma, EUR",f.s),
+    h("label",null,"Sutarties data",f.da),h("label",null,"Grąžinti iki",f.t),
+    h("label",null,"Metinės palūkanos, %",f.p),h("label",null,"Grąžinta paskolos, EUR",f.g),
+    h("label",{class:"full"},"Kaip mokamos palūkanos",f.km),
+    h("label",{class:"full"},"Sumokėta palūkanų, EUR (naudojama, kai mokama ne kas mėnesį)",f.ps),
+    h("label",{class:"full"},"Paskirtis",f.pa),h("label",{class:"full"},"Pastaba",f.pst)),async()=>{
+    const v={davejas:f.d.value,suma:parseNum(f.s.value),palukanos:parseNum(f.p.value)||0,data:f.da.value,terminas:f.t.value,
+      paskirtis:f.pa.value.trim(),grazinta:parseNum(f.g.value)||0,palukanosSumoketa:parseNum(f.ps.value)||0,kasMen:f.km.value==="1",pastaba:f.pst.value.trim()};
+    if(!v.suma||v.suma<=0)return "Įrašykite paskolos sumą.";
+    if(!v.data)return "Įrašykite sutarties datą.";
+    await (isNew?db.collection("paskolos").doc():db.collection("paskolos").doc(l.id)).set(v);
+  },isNew?null:()=>db.collection("paskolos").doc(l.id).delete());
+}
+function openRent(m){
+  const isNew=!m;
+  if(!m){const last=[...rents].map(x=>x.menuo).sort().pop();let nx=today.slice(0,7);
+    if(last){const [y,mo]=last.split("-").map(Number);nx=mo===12?(y+1)+"-01":y+"-"+String(mo+1).padStart(2,"0")}
+    m={menuo:nx,suma:2500,pvm:525,busena:"gauta"}}
+  const f={m:h("input",{id:"r-m",type:"month",value:m.menuo||""}),s:h("input",{id:"r-s",inputmode:"decimal",value:String(m.suma??"").replace(".",",")}),
+    v:h("input",{id:"r-v",inputmode:"decimal",value:String(m.pvm??"").replace(".",",")}),b:sel("r-b",[["gauta","Gauta"],["laukiama","Laukiama"]],m.busena||"gauta"),
+    p:h("input",{id:"r-p",value:m.pastaba||""})};
+  modal(isNew?"Nauja nuomos įmoka":"Redaguoti nuomos įmoką",h("div",{class:"form"},
+    h("label",null,"Mėnuo",f.m),h("label",null,"Būsena",f.b),h("label",null,"Suma be PVM, EUR",f.s),h("label",null,"PVM, EUR",f.v),
+    h("label",{class:"full"},"Pastaba",f.p)),async()=>{
+    const v={menuo:f.m.value,suma:parseNum(f.s.value),pvm:parseNum(f.v.value)||0,busena:f.b.value,pastaba:f.p.value.trim()};
+    if(!/^\d{4}-\d{2}$/.test(v.menuo))return "Pasirinkite mėnesį.";
+    if(v.suma==null||v.suma<0)return "Įrašykite sumą.";
+    await db.collection("nuoma").doc(isNew?v.menuo:m.id).set(v);
+  },isNew?null:()=>db.collection("nuoma").doc(m.id).delete());
+}
+function openRm(e,defB){
+  const isNew=!e;e=e||{kas:"rolandas",busena:defB||"sumoketa",data:today};
+  const n=v=>v!=null&&v!==""?String(v).replace(".",","):"";
+  const f={k:sel("m-k",[["rolandas","Rolandas už Marių"],["marius","Marius už Rolandą"]],e.kas),
+    a:h("input",{id:"m-a",value:e.aprasymas||"",required:true}),vs:h("input",{id:"m-vs",inputmode:"decimal",value:n(e.visaSuma)}),
+    d:h("input",{id:"m-d",inputmode:"decimal",value:n(e.dalis)}),dt:h("input",{id:"m-dt",type:"date",value:e.data||""}),
+    b:sel("m-b",[["sumoketa","Sumokėta"],["isipareigota","Įsipareigota"],["planuojama","Planuojama"]],e.busena||"sumoketa"),p:h("textarea",{id:"m-p"},e.pastaba||"")};
+  const fill=()=>{const vs=parseNum(f.vs.value);if(vs!=null&&!f.d.dataset.touched){const share=f.k.value==="rolandas"?(+settings.marius||30):(+settings.rolandas||70);f.d.value=String(Math.round(vs*share)/100).replace(".",",")}};
+  f.vs.addEventListener("input",fill);f.k.addEventListener("change",fill);f.d.addEventListener("input",()=>f.d.dataset.touched="1");
+  modal(isNew?"Naujas Rolando ir Mariaus įrašas":"Redaguoti įrašą",h("div",{class:"form"},
+    h("label",{class:"full"},"Kas už ką sumokėjo",f.k),h("label",{class:"full"},"Už ką",f.a),
+    h("label",null,"Visa mokėjimo suma, EUR",f.vs),h("label",null,"Padengta kito dalis, EUR",f.d),
+    h("label",null,"Data / terminas",f.dt),h("label",null,"Būsena",f.b),h("label",{class:"full"},"Pastaba",f.p)),async()=>{
+    const v={kas:f.k.value,aprasymas:f.a.value.trim(),visaSuma:parseNum(f.vs.value)||0,dalis:parseNum(f.d.value),data:f.dt.value,busena:f.b.value,pastaba:f.p.value.trim()};
+    if(!v.aprasymas)return "Įrašykite, už ką sumokėta.";
+    if(v.dalis==null||v.dalis<0)return "Įrašykite padengtą dalį.";
+    await (isNew?db.collection("rm").doc():db.collection("rm").doc(e.id)).set(v);
+  },isNew?null:()=>db.collection("rm").doc(e.id).delete());
+}
+
+function openSettings(){
+  const f={a:h("input",{id:"s-a",inputmode:"decimal",value:String(settings.arai)}),k:h("input",{id:"s-k",inputmode:"decimal",value:String(settings.aroKaina)}),
+    r:h("input",{id:"s-r",inputmode:"decimal",value:String(settings.rolandas)}),m:h("input",{id:"s-m",inputmode:"decimal",value:String(settings.marius)}),
+    lo:h("input",{id:"s-lo",inputmode:"decimal",value:settings.aroKainaMin!=null?String(settings.aroKainaMin):""}),hi:h("input",{id:"s-hi",inputmode:"decimal",value:settings.aroKainaMax!=null?String(settings.aroKainaMax):""}),
+    src:h("input",{id:"s-src",value:settings.aroKainaSaltinis||"",placeholder:"pvz. rinkos analizė 2026-12-07"}),
+    sk:h("textarea",{id:"s-sk",placeholder:"Betygalos g. 10; 41"},(Array.isArray(settings.sklypai)?settings.sklypai:[]).map(x=>x.kvm!=null?x.adresas+"; "+String(x.kvm||"").replace(".",",")+" m2":x.adresas+"; "+String(x.arai).replace(".",",")).join("\n"))};
+  modal("Projekto prielaidos",h("div",{class:"form"},
+    h("label",{class:"full"},"Įsigytas turtas, kiekvienoje eilutėje: adresas; arai (pvz. Betygalos g. 10; 41). Patalpoms rašykite m2 (pvz. Jurbarko g. 81-15; 45 m2). Arų suma skaičiuojama iš sklypų.",f.sk),
+    h("label",null,"Turimų arų",f.a),h("label",null,"1 aro pardavimo kaina, EUR",f.k),
+    h("label",null,"Pesimistinė aro kaina, EUR",f.lo),h("label",null,"Optimistinė aro kaina, EUR",f.hi),
+    h("label",{class:"full"},"Aro kainos šaltinis",f.src),
+    h("label",null,"Rolando dalis „Konsaudite“, %",f.r),h("label",null,"Mariaus dalis „Konsaudite“, %",f.m)),async()=>{
+    const v={arai:parseNum(f.a.value),aroKaina:parseNum(f.k.value),rolandas:parseNum(f.r.value),marius:parseNum(f.m.value)};
+    if(Object.values(v).some(x=>x==null||x<0))return "Visi laukai turi būti skaičiai.";
+    const sk=f.sk.value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const k=l.lastIndexOf(";");const adr=(k>0?l.slice(0,k):l).trim(),val=k>0?l.slice(k+1).trim():"";
+      if(/m\s*2|m²|kv/i.test(val))return {adresas:adr,kvm:parseNum(val.replace(/m\s*2|m²|kv\.?\s*m\.?/ig,""))||0};
+      return {adresas:adr,arai:parseNum(val)}});
+    if(sk.some(x=>x.kvm==null&&x.arai==null))return "Sklypų eilutėse po kabliataškio įrašykite arų skaičių (patalpoms – m2).";
+    v.sklypai=sk;v.aroKainaSaltinis=f.src.value.trim();{const a=parseNum(f.lo.value),b=parseNum(f.hi.value);if(a!=null)v.aroKainaMin=a;if(b!=null)v.aroKainaMax=b;}v.aroKainaData=parseNum(f.k.value)!==+settings.aroKaina?today:(settings.aroKainaData||"");const lots=sk.filter(x=>x.kvm==null);if(lots.length)v.arai=Math.round(lots.reduce((a,x)=>a+x.arai,0)*100)/100;
+    if(Math.abs(v.rolandas+v.marius-100)>0.01)return "Rolando ir Mariaus dalys kartu turi sudaryti 100 %.";
+    await db.doc("nustatymai/projektas").set(v);
+  });
+}
+$("add-item").addEventListener("click",()=>openItem(null));
+$("add-tr").addEventListener("click",()=>openTransfer(null));
+$("edit-set").addEventListener("click",openSettings);
+$("add-loan").addEventListener("click",()=>openLoan(null));
+$("add-rent").addEventListener("click",()=>openRent(null));
+$("add-rm").addEventListener("click",()=>openRm(null));
+$("add-rmp").addEventListener("click",()=>openRm(null,"planuojama"));
+$("det-all").addEventListener("click",()=>{showAllDet=!showAllDet;if(!showAllDet)openDet.clear();render()});
+$("add-plan").addEventListener("click",()=>openItem(null,"planuojama",true));
+$("add-opt").addEventListener("click",()=>openItem(null,"planuojama",false));
+function showView(v){
+  if(v!=="planas")v="faktas";
+  $("v-faktas").hidden=v!=="faktas";$("v-planas").hidden=v!=="planas";
+  ["faktas","planas"].forEach(k=>$("tab-"+k).setAttribute("aria-selected",String(k===v)));
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.v;if(location.hash!=="#"+v)location.hash=v;else showView(v)}));
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1)));
+showView(location.hash.slice(1));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* ---------- boot ---------- */
+try{const f=localStorage.getItem("bf");if(f)filter=f}catch(e){}
+render();
+(async()=>{
+  const C=window.claude;
+  if(!C||!C.use){setStatus("Duomenų bazė šiame rodinyje nepasiekiama.");return}
+  db=await C.use("db");
+  if(!db){setStatus("Prisijunkite prie claude.ai, kad matytumėte duomenis.");return}
+  const user=await C.use("user");
+  try{const w=user?await user.can("data.write"):null;canWrite=w!==false}catch(e){canWrite=true}
+  const timer=setTimeout(()=>setStatus("Duomenų bazė dar neatsako. Rodomi duomenys gali būti nepilni."),10000);
+  const ok=snap=>{if(!snap.metadata.fromCache){clearTimeout(timer);setStatus(canWrite?"Duomenys išsaugomi automatiškai":"Tik peržiūra")}};
+  const fail=e=>{clearTimeout(timer);setStatus("Klaida jungiantis prie duomenų: "+(e&&e.code||""))};
+  db.collection("irasai").onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));loaded.items=true;ok(s);render()},fail);
+  db.collection("atsiskaitymai").onSnapshot(s=>{transfers=s.docs.map(d=>({id:d.id,...d.data()}));loaded.tr=true;ok(s);render()},fail);
+  db.collection("paskolos").onSnapshot(s=>{loans=s.docs.map(d=>({id:d.id,...d.data()}));loaded.loans=true;render()},fail);
+  db.collection("nuoma").onSnapshot(s=>{rents=s.docs.map(d=>({id:d.id,...d.data()}));loaded.rents=true;render()},fail);
+  db.collection("rm").onSnapshot(s=>{rm=s.docs.map(d=>({id:d.id,...d.data()}));loaded.rm=true;render()},fail);
+  db.doc("nustatymai/projektas").onSnapshot(s=>{settings={...DEF_SET,...(s.exists?s.data():{})};render()},fail);
+})();
+})();
+</script>
+
+</body>
+</html>

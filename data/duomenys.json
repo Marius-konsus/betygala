@@ -1,0 +1,1021 @@
+{
+ "versija": 1,
+ "eksportuota": "2026-12-02",
+ "kolekcijos": {
+  "irasai": {
+   "grz-jonas-2025-01-14": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-12-31",
+    "eil": 201,
+    "gavejas": "Jonui",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Grąžinus įrašykite sumą skiltyje „Paskolos“ (Faktas) ir ištrinkite šį plano įrašą.",
+    "pavadinimas": "Paskolos grąžinimas Jonui (sutartis 2025-01-14)",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-14",
+    "suma": 157300
+   },
+   "grz-jonas-2025-01-30": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-12-31",
+    "eil": 202,
+    "gavejas": "Jonui",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Grąžinus įrašykite sumą skiltyje „Paskolos“ (Faktas) ir ištrinkite šį plano įrašą.",
+    "pavadinimas": "Paskolos grąžinimas Jonui (sutartis 2025-01-30)",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-30",
+    "suma": 27000
+   },
+   "grz-konsauditas-2025-01-07": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-12-31",
+    "eil": 203,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Grąžinus įrašykite sumą skiltyje „Paskolos“ (Faktas) ir ištrinkite šį plano įrašą.",
+    "pavadinimas": "Paskolos grąžinimas UAB „Konsauditas“ (sutartis 2025-01-07)",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07",
+    "suma": 10000
+   },
+   "nzt-2027": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-01-15",
+    "eil": 100,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 4902.86,
+    "pastaba": "8914,29 skolos + 4902,86 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2027 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 13817.15
+   },
+   "nzt-2028": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2029-01-15",
+    "eil": 101,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 4457.14,
+    "pastaba": "8914,29 skolos + 4457,14 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2028 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 13371.43
+   },
+   "nzt-2029": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2030-01-15",
+    "eil": 102,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.23,
+    "palukanos": 4011.44,
+    "pastaba": "8914,23 skolos + 4011,44 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2029 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 12925.67
+   },
+   "nzt-2030": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2031-01-15",
+    "eil": 103,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 3565.72,
+    "pastaba": "8914,29 skolos + 3565,72 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2030 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 12480.01
+   },
+   "nzt-2031": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2032-01-15",
+    "eil": 104,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 3120,
+    "pastaba": "8914,29 skolos + 3120,00 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2031 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 12034.29
+   },
+   "nzt-2032": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2033-01-15",
+    "eil": 105,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 2674.28,
+    "pastaba": "8914,29 skolos + 2674,28 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2032 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 11588.57
+   },
+   "nzt-2033": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2034-01-15",
+    "eil": 106,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 2228.58,
+    "pastaba": "8914,29 skolos + 2228,58 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2033 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 11142.87
+   },
+   "nzt-2034": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2035-01-15",
+    "eil": 107,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 1782.86,
+    "pastaba": "8914,29 skolos + 1782,86 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2034 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 10697.15
+   },
+   "nzt-2035": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2036-01-15",
+    "eil": 108,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 1337.14,
+    "pastaba": "8914,29 skolos + 1337,14 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2035 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 10251.43
+   },
+   "nzt-2036": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2037-01-15",
+    "eil": 109,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 891.44,
+    "pastaba": "8914,29 skolos + 891,44 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2036 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 9805.73
+   },
+   "nzt-2037": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "2038-01-15",
+    "eil": 110,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "",
+    "pagrindine": 8914.29,
+    "palukanos": 445.72,
+    "pastaba": "8914,29 skolos + 445,72 palūkanų (5 %)",
+    "pavadinimas": "NŽT už žemę 2037 m. įmoka",
+    "privalomas": true,
+    "saltinis": "NŽT sutarties grafikas (4 p.)",
+    "suma": 9360.01
+   },
+   "pal-jonas-2026": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2026-12-31",
+    "eil": 211,
+    "gavejas": "Jonas Staikūnas",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 184 300 €, mokama kas mėnesį.",
+    "pavadinimas": "Paskolų palūkanos Jonui už 2026 m. gruodį",
+    "privalomas": true,
+    "saltinis": "Paskolų sutartys 2025-01-14 ir 2025-01-30",
+    "suma": 845.26
+   },
+   "pal-jonas-2027": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2027-12-31",
+    "eil": 212,
+    "gavejas": "Jonas Staikūnas",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 184 300 €, mokama kas mėnesį (~829 €/mėn.).",
+    "pavadinimas": "Paskolų palūkanos Jonui už 2027 m.",
+    "privalomas": true,
+    "saltinis": "Paskolų sutartys 2025-01-14 ir 2025-01-30",
+    "suma": 9952.2
+   },
+   "pal-jonas-2028": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-12-31",
+    "eil": 213,
+    "gavejas": "Jonas Staikūnas",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 184 300 €, mokama kas mėnesį iki paskolos grąžinimo.",
+    "pavadinimas": "Paskolų palūkanos Jonui už 2028 m.",
+    "privalomas": true,
+    "saltinis": "Paskolų sutartys 2025-01-14 ir 2025-01-30",
+    "suma": 9979.47
+   },
+   "pal-kons-2026": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2026-12-31",
+    "eil": 214,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 10 000 €, mokama kas mėnesį.",
+    "pavadinimas": "Paskolos palūkanos UAB „Konsauditas“ už 2026 m. gruodį",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07",
+    "suma": 45.86
+   },
+   "pal-kons-2027": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2027-12-31",
+    "eil": 215,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 10 000 €, mokama kas mėnesį (45 €/mėn.).",
+    "pavadinimas": "Paskolos palūkanos UAB „Konsauditas“ už 2027 m.",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07",
+    "suma": 540
+   },
+   "pal-kons-2028": {
+    "atnaujinta": "2026-12-02T07:20:00Z",
+    "busena": "planuojama",
+    "data": "2028-12-31",
+    "eil": 216,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "5,4 % nuo 10 000 €, mokama kas mėnesį iki paskolos grąžinimo.",
+    "pavadinimas": "Paskolos palūkanos UAB „Konsauditas“ už 2028 m.",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07",
+    "suma": 541.48
+   },
+   "palf-jonas-2025": {
+    "atnaujinta": "2026-12-02T07:30:00Z",
+    "busena": "sumoketa",
+    "data": "2025-12-31",
+    "eil": 205,
+    "gavejas": "Jonas Staikūnas",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "Išmokėta iš bendrovės apyvartinių lėšų. Tai investicijos grąža Jonui: mažina jo įnašą tarpusavio balanse, į savikainą neįskaičiuojama.",
+    "pavadinimas": "Paskolų palūkanos Jonui už 2025 m.",
+    "privalomas": true,
+    "saltinis": "Paskolų sutartys 2025-01-14 ir 2025-01-30",
+    "sudetis": [
+     {
+      "pavadinimas": "5,4 % nuo 157 300 € (2025-01-14–12-31)",
+      "suma": 8191.67
+     },
+     {
+      "pavadinimas": "5,4 % nuo 27 000 € (2025-01-30–12-31)",
+      "suma": 1342.16
+     }
+    ],
+    "suma": 9533.83
+   },
+   "palf-jonas-2026": {
+    "atnaujinta": "2026-12-02T07:30:00Z",
+    "busena": "sumoketa",
+    "data": "2026-11-30",
+    "eil": 206,
+    "gavejas": "Jonas Staikūnas",
+    "grazinimas": "jonas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "Išmokėta iš bendrovės apyvartinių lėšų. Tai investicijos grąža Jonui: mažina jo įnašą tarpusavio balanse, į savikainą neįskaičiuojama.",
+    "pavadinimas": "Paskolų palūkanos Jonui už 2026 m. sausį–lapkritį",
+    "privalomas": true,
+    "saltinis": "Paskolų sutartys 2025-01-14 ir 2025-01-30",
+    "sudetis": [
+     {
+      "pavadinimas": "5,4 % nuo 157 300 € (11 mėn.)",
+      "suma": 7772.77
+     },
+     {
+      "pavadinimas": "5,4 % nuo 27 000 € (11 mėn.)",
+      "suma": 1334.17
+     }
+    ],
+    "suma": 9106.94
+   },
+   "palf-kons-2025": {
+    "atnaujinta": "2026-12-02T07:30:00Z",
+    "busena": "sumoketa",
+    "data": "2025-12-31",
+    "eil": 207,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "Išmokėta iš bendrovės apyvartinių lėšų. Tai investicijos grąža Konsauditui: mažina jo įnašą tarpusavio balanse, į savikainą neįskaičiuojama.",
+    "pavadinimas": "Paskolos palūkanos UAB „Konsauditas“ už 2025 m.",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07, s.f. KON Nr. 2025/008",
+    "sudetis": [
+     {
+      "pavadinimas": "5,4 % nuo 10 000 € (2025-01-07–12-31)",
+      "suma": 531.12
+     }
+    ],
+    "suma": 531.12
+   },
+   "palf-kons-2026": {
+    "atnaujinta": "2026-12-02T07:30:00Z",
+    "busena": "sumoketa",
+    "data": "2026-11-30",
+    "eil": 208,
+    "gavejas": "UAB „Konsauditas“",
+    "grazinimas": "konsauditas",
+    "kategorija": "Kita",
+    "lesos": "toromega",
+    "moketojas": "bendrove",
+    "pastaba": "Išmokėta iš bendrovės apyvartinių lėšų. Tai investicijos grąža Konsauditui: mažina jo įnašą tarpusavio balanse, į savikainą neįskaičiuojama.",
+    "pavadinimas": "Paskolos palūkanos UAB „Konsauditas“ už 2026 m. sausį–lapkritį",
+    "privalomas": true,
+    "saltinis": "Paskolos sutartis 2025-01-07",
+    "sudetis": [
+     {
+      "pavadinimas": "5,4 % nuo 10 000 € (11 mėn.)",
+      "suma": 494.14
+     }
+    ],
+    "suma": 494.14
+   },
+   "plan-04": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 4,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Avanso I dalis",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 4",
+    "suma": 10000
+   },
+   "plan-05": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 5,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Avanso II dalis",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 5",
+    "suma": 20000
+   },
+   "plan-06": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 6,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Avanso III dalis",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 6",
+    "suma": 20000
+   },
+   "plan-07": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 7,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Agentės dalis",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 7",
+    "suma": 6050
+   },
+   "plan-08": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "planuojama",
+    "data": "2028-09-30",
+    "eil": 8,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "",
+    "pastaba": "",
+    "pavadinimas": "Akcijų kaina",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 8",
+    "suma": 318800
+   },
+   "plan-09": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 9,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Pinigų išlaidos",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 9",
+    "suma": 800
+   },
+   "plan-10": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 10,
+    "gavejas": "Notaras",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "konsauditas",
+    "pastaba": "",
+    "pavadinimas": "Notarinio sandorio išlaidos",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 10",
+    "suma": 950
+   },
+   "plan-11": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "planuojama",
+    "data": "2028-09-30",
+    "eil": 11,
+    "gavejas": "Akcininkė (pardavėja)",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "",
+    "pastaba": "",
+    "pavadinimas": "Skolos grąžinimas akcininkei",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 11",
+    "suma": 31200
+   },
+   "plan-12": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 12,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "jonas",
+    "pastaba": "",
+    "pavadinimas": "Palūkanos už likusią mokėti kainos dalį",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 12",
+    "suma": 23955
+   },
+   "plan-13": {
+    "atnaujinta": "2026-12-02T06:00:00Z",
+    "busena": "isipareigota",
+    "data": "2026-12-31",
+    "eil": 13,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "lesos": "",
+    "moketojas": "konsauditas",
+    "pastaba": "Sumokės UAB „Konsauditas“.",
+    "pavadinimas": "Palūkanos už likusią mokėti kainos dalį (2026 m.)",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 13",
+    "sudetis": [
+     {
+      "pavadinimas": "6 % nuo likusios 350 000 € kainos už 2026 m.",
+      "suma": 21000
+     }
+    ],
+    "suma": 21000
+   },
+   "plan-14": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "planuojama",
+    "data": "2027-12-31",
+    "eil": 14,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "",
+    "pastaba": "",
+    "pavadinimas": "Palūkanos už likusią mokėti kainos dalį (2027 m.)",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 14",
+    "sudetis": [
+     {
+      "pavadinimas": "6 % nuo likusios 350 000 € kainos už 2027 m.",
+      "suma": 21000
+     }
+    ],
+    "suma": 21000
+   },
+   "plan-15": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "planuojama",
+    "data": "2028-09-30",
+    "eil": 15,
+    "gavejas": "",
+    "kategorija": "Akcijų įsigijimas",
+    "moketojas": "",
+    "pastaba": "",
+    "pavadinimas": "Palūkanos už likusią mokėti kainos dalį (2028 m.)",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 15",
+    "sudetis": [
+     {
+      "pavadinimas": "6 % nuo likusios 350 000 € kainos už 2028 m.",
+      "suma": 21000
+     }
+    ],
+    "suma": 21000
+   },
+   "plan-16": {
+    "atnaujinta": "2026-12-02T06:10:00Z",
+    "busena": "sumoketa",
+    "data": "2025-01-15",
+    "eil": 16,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "paskola",
+    "moketojas": "konsauditas",
+    "pagrindine": 0,
+    "palukanos": 0,
+    "pastaba": "Sumokėta iš UAB „Konsauditas“ paskolos bendrovei (2025-01-07, 10 000 €, 5,4 %). Visa 2024 m. įmoka pagal grafiką 15 154,29 € (8 914,29 skolos + 6 240,00 palūkanų); likutis sumokėtas iš anksčiau sukauptų bendrovės apyvartinių lėšų. Data apytikslė.",
+    "pavadinimas": "NŽT už žemę 2024 m. įmoka (Konsaudito dalis)",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 16",
+    "suma": 10000
+   },
+   "plan-16b": {
+    "atnaujinta": "2026-12-02T07:05:00Z",
+    "busena": "sumoketa",
+    "data": "2025-01-15",
+    "eil": 16.5,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "bendrove",
+    "pastaba": "Sumokėta iš anksčiau sukauptų bendrovės apyvartinių lėšų, ne akcininkų įnašas. Suma = 15 154,29 (grafikas) − 10 000 (Konsaudito dalis). Data apytikslė.",
+    "pavadinimas": "NŽT už žemę 2024 m. įmokos likutis",
+    "privalomas": true,
+    "saltinis": "NŽT grafikas",
+    "suma": 5154.29
+   },
+   "plan-17": {
+    "atnaujinta": "2026-12-02T06:00:00Z",
+    "busena": "sumoketa",
+    "data": "2026-01-15",
+    "eil": 17,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "toromega",
+    "moketojas": "konsauditas",
+    "pagrindine": 8914.29,
+    "palukanos": 5794.28,
+    "pastaba": "8 914,29 + 5 794,28 palūkanų pagal NŽT grafiką. Sumokėta 2026 m. iš apyvartinių lėšų (Toromegos nuoma). Data apytikslė.",
+    "pavadinimas": "NŽT už žemę 2025 m. įmoka",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 17",
+    "suma": 14708.57
+   },
+   "plan-18": {
+    "atnaujinta": "2026-12-02T06:00:00Z",
+    "busena": "isipareigota",
+    "data": "2027-01-15",
+    "eil": 18,
+    "gavejas": "NŽT",
+    "kategorija": "Žemė (NŽT)",
+    "lesos": "",
+    "moketojas": "konsauditas",
+    "pagrindine": 8914.29,
+    "palukanos": 5348.58,
+    "pastaba": "8 914,29 + 5 348,58 palūkanų pagal NŽT grafiką. Sumokės UAB „Konsauditas“.",
+    "pavadinimas": "NŽT už žemę 2026 m. įmoka",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 18",
+    "suma": 14262.87
+   },
+   "plan-19": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 19,
+    "gavejas": "",
+    "kategorija": "Nekilnojamojo turto įsigijimas",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Planas įsigyti visą Jurbarko g. 81 (81-15 jau įsigyta). Suma dar nenustatyta.",
+    "pavadinimas": "Likusios Jurbarko g. 81 dalies įsigijimas",
+    "privalomas": false,
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 19",
+    "suma": 0
+   },
+   "plan-20": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 20,
+    "gavejas": "",
+    "kategorija": "Nekilnojamojo turto įsigijimas",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Planas, suma dar nenustatyta",
+    "pavadinimas": "Raudondvario pl. 83 įsigijimas",
+    "privalomas": false,
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 20",
+    "suma": 0
+   },
+   "plan-21": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 21,
+    "gavejas": "",
+    "kategorija": "Projektavimas ir prijungimai",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Suma dar nenustatyta",
+    "pavadinimas": "Vanduo / nuotekos",
+    "privalomas": false,
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 21",
+    "suma": 0
+   },
+   "plan-22": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 22,
+    "gavejas": "",
+    "kategorija": "Projektavimas ir prijungimai",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Suma dar nenustatyta",
+    "pavadinimas": "Komunikacijų (šviesolaidžio ir pan.) įvadai",
+    "privalomas": false,
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 22",
+    "suma": 0
+   },
+   "plan-23": {
+    "atnaujinta": "2026-12-02T06:00:00Z",
+    "busena": "sumoketa",
+    "data": "2026-01-17",
+    "eil": 23,
+    "gavejas": "UAB „Giedraitis & architektai“",
+    "kategorija": "Projektavimas ir prijungimai",
+    "lesos": "toromega",
+    "moketojas": "konsauditas",
+    "pastaba": "Sumokėta iš apyvartinių lėšų, suformuotų iš Toromegos pervedimų. Data apytikslė (per 10 d. nuo sutarties). Visa sutarties kaina 8 500 €.",
+    "pavadinimas": "Architektų avansas (projektavimo sutartis GA-2026-01-07)",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 23",
+    "suma": 3500
+   },
+   "plan-23b": {
+    "atnaujinta": "2026-12-02T06:10:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 23.5,
+    "gavejas": "UAB „Giedraitis & architektai“",
+    "kategorija": "Projektavimas ir prijungimai",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Dar nesumokėta. Mokama per 10 d. nuo darbų perdavimo–priėmimo akto.",
+    "pavadinimas": "Architektų galutinis mokėjimas",
+    "saltinis": "Projektavimo sutartis GA-2026-01-07, 3.2.2 p.",
+    "suma": 5000
+   },
+   "plan-24": {
+    "atnaujinta": "2026-12-02T06:20:00Z",
+    "busena": "planuojama",
+    "data": "",
+    "eil": 24,
+    "gavejas": "",
+    "kategorija": "Projektavimas ir prijungimai",
+    "lesos": "",
+    "moketojas": "",
+    "pastaba": "Suma dar nenustatyta",
+    "pavadinimas": "Statybos leidimo kaina",
+    "privalomas": false,
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 24",
+    "suma": 0
+   },
+   "plan-25": {
+    "atnaujinta": "2026-12-02T05:40:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 25,
+    "gavejas": "",
+    "kategorija": "Žemė (NŽT)",
+    "moketojas": "konsauditas",
+    "pastaba": "",
+    "pavadinimas": "Greta esančios žemės prijungimo išlaidos",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 25",
+    "suma": 1500
+   },
+   "plan-26": {
+    "atnaujinta": "2026-12-02T06:00:00Z",
+    "busena": "sumoketa",
+    "data": "2025-02-06",
+    "eil": 26,
+    "gavejas": "UAB „Ortopagalba“ (pardavėjas)",
+    "kategorija": "Nekilnojamojo turto įsigijimas",
+    "lesos": "paskola",
+    "moketojas": "jonas",
+    "pastaba": "Bendrovė pirko už Jono paskolą (sutartis 2025-01-14, 157 300 €, 5,4 %). PVM suma (27 300) pateks į atskaitą, bet geriau nesigrąžinti ir palikti mokesčių dengimui.",
+    "pavadinimas": "Betygalos g. 7 įsigijimas",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 26",
+    "sudetis": [
+     {
+      "pavadinimas": "Sklypo kaina be PVM",
+      "suma": 130000
+     },
+     {
+      "pavadinimas": "PVM 21 %",
+      "suma": 27300
+     }
+    ],
+    "suma": 157300
+   },
+   "plan-27": {
+    "atnaujinta": "2026-12-02T06:10:00Z",
+    "busena": "sumoketa",
+    "data": "",
+    "eil": 27,
+    "gavejas": "",
+    "kategorija": "Nekilnojamojo turto įsigijimas",
+    "lesos": "paskola",
+    "moketojas": "jonas",
+    "pastaba": "Finansuota Jono paskola (sutartis 2025-01-30, iki 29 000 €, panaudota 27 000 €). Visa kaina 29 000, 2 000 sumokėta iš apyvartinių lėšų.",
+    "pavadinimas": "Jurbarko g. 81-15 įsigijimas",
+    "saltinis": "Betygalos projekto planas.xlsx, eil. 27",
+    "suma": 27000
+   }
+  },
+  "paskolos": {
+   "jonas-2025-01-14": {
+    "data": "2025-01-14",
+    "davejas": "jonas",
+    "grazinta": 0,
+    "kasMen": true,
+    "palukanos": 5.4,
+    "palukanosSumoketa": 0,
+    "paskirtis": "Betygalos g. 7 sklypo įsigijimas",
+    "pastaba": "Palūkanos mokamos kas mėnesį.",
+    "suma": 157300,
+    "terminas": "2028-12-31"
+   },
+   "jonas-2025-01-30": {
+    "data": "2025-01-30",
+    "davejas": "jonas",
+    "grazinta": 0,
+    "kasMen": true,
+    "palukanos": 5.4,
+    "palukanosSumoketa": 0,
+    "paskirtis": "Jurbarko g. 81-15 įsigijimas",
+    "pastaba": "Sutartyje limitas 29 000 € (įrašyta „29 EUR“ skaičiais). Pagal paaiškinimą bankui panaudota 27 000 € (iš viso 184 300 €).",
+    "suma": 27000,
+    "terminas": "2028-12-31"
+   },
+   "konsauditas-2025-01-07": {
+    "data": "2025-01-07",
+    "davejas": "konsauditas",
+    "grazinta": 0,
+    "kasMen": true,
+    "palukanos": 5.4,
+    "palukanosSumoketa": 125.75,
+    "paskirtis": "NŽT 2024 m. įmoka",
+    "pastaba": "Palūkanos mokamos kas mėnesį (pvz., s.f. KON Nr. 2025/008, 125,75 € už 2025-01-06–03-31).",
+    "suma": 10000,
+    "terminas": "2028-12-31"
+   }
+  },
+  "nuoma": {
+   "2025-06": {
+    "busena": "gauta",
+    "menuo": "2025-06",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-07": {
+    "busena": "gauta",
+    "menuo": "2025-07",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-08": {
+    "busena": "gauta",
+    "menuo": "2025-08",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-09": {
+    "busena": "gauta",
+    "menuo": "2025-09",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-10": {
+    "busena": "gauta",
+    "menuo": "2025-10",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-11": {
+    "busena": "gauta",
+    "menuo": "2025-11",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2025-12": {
+    "busena": "gauta",
+    "menuo": "2025-12",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-01": {
+    "busena": "gauta",
+    "menuo": "2026-01",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-02": {
+    "busena": "gauta",
+    "menuo": "2026-02",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-03": {
+    "busena": "gauta",
+    "menuo": "2026-03",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-04": {
+    "busena": "gauta",
+    "menuo": "2026-04",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-05": {
+    "busena": "gauta",
+    "menuo": "2026-05",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-06": {
+    "busena": "gauta",
+    "menuo": "2026-06",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-07": {
+    "busena": "gauta",
+    "menuo": "2026-07",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-08": {
+    "busena": "gauta",
+    "menuo": "2026-08",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-09": {
+    "busena": "gauta",
+    "menuo": "2026-09",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-10": {
+    "busena": "gauta",
+    "menuo": "2026-10",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   },
+   "2026-11": {
+    "busena": "gauta",
+    "menuo": "2026-11",
+    "pastaba": "UAB „Toromega“, žemės nuoma",
+    "pvm": 525,
+    "suma": 2500
+   }
+  },
+  "rm": {},
+  "atsiskaitymai": {},
+  "nustatymai": {
+   "projektas": {
+    "arai": 51,
+    "aroKaina": 19000,
+    "aroKainaData": "2026-12-02",
+    "aroKainaMax": 23000,
+    "aroKainaMin": 15000,
+    "aroKainaSaltinis": "rinkos analizė (panašių komercinių sklypų Kaune skelbimai, mediana 22 479 €/a, −15 % derybos ir vieta; pesimistinis 15 000, optimistinis 23 000)",
+    "marius": 30,
+    "rolandas": 70,
+    "sklypai": [
+     {
+      "adresas": "Betygalos g. 10",
+      "arai": 41
+     },
+     {
+      "adresas": "Betygalos g. 7",
+      "arai": 10
+     },
+     {
+      "adresas": "Jurbarko g. 81-15 butas (iš 252,84 m² pastato; pastato 9,5 a žemė neįsigyta)",
+      "kvm": 71.89
+     }
+    ]
+   }
+  }
+ }
+}
